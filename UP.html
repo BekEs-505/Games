@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BekEs — لوحة التحكم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Handjet:wght@300;400;500;600;700;800&family=Press+Start+2P&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#08080f;--bg-2:#04040a;
+  --surface:#12121f;--surface-2:#1a1a2e;--surface-3:#252545;
+  --border:#2a2a4a;--border-2:#3f3f6a;
+  --gold:#ffcc00;--gold-2:#ffe066;--gold-3:#cc9900;
+  --green:#22c55e;--red:#ef4444;--amber:#f59e0b;--cyan:#22d3ee;
+  --text:#e8e8f8;--text-2:#a0a0cc;--text-3:#5a5a8a;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Handjet','Tajawal',system-ui,sans-serif;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%,rgba(255,204,0,.08),transparent 60%),
+    linear-gradient(rgba(255,204,0,.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,204,0,.02) 1px,transparent 1px),
+    var(--bg);
+  background-size:auto,24px 24px,24px 24px,auto;
+  color:var(--text);min-height:100vh;overflow-x:hidden;
+  line-height:1.5;font-weight:500;letter-spacing:.5px;
+  -webkit-font-smoothing:none;image-rendering:pixelated;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px);
+  pointer-events:none;z-index:9999;
+}
+.crt-overlay{
+  position:fixed;inset:0;pointer-events:none;z-index:9998;
+  background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.6) 100%);
+  box-shadow:inset 0 0 120px rgba(255,204,0,.06);
+}
+.scan-beam{
+  position:fixed;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg, transparent, rgba(255,204,0,.4), transparent);
+  z-index:9997;pointer-events:none;
+  animation:scanMove 9s linear infinite;
+}
+@keyframes scanMove{0%{transform:translateY(0)}100%{transform:translateY(100vh)}}
+
+::-webkit-scrollbar{width:14px;height:14px}
+::-webkit-scrollbar-track{background:var(--bg-2);border:2px solid var(--border)}
+::-webkit-scrollbar-thumb{background:var(--gold-3);border:2px solid #000}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(8,8,15,.92);backdrop-filter:blur(6px);
+  border-bottom:3px solid var(--gold-3);
+  box-shadow:0 4px 0 #000,0 8px 0 rgba(255,204,0,.08);
+  padding:12px 24px;display:flex;align-items:center;gap:16px;
+}
+header::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,204,0,.35),transparent);
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex-shrink:0}
+.logo-mark{
+  width:46px;height:46px;background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:4px 4px 0 #000,inset 0 0 0 3px #000;
+  position:relative;transition:transform .3s steps(6);
+}
+.logo-mark svg{width:28px;height:28px;display:block;image-rendering:pixelated}
+.brand:hover .logo-mark{transform:rotate(-90deg)}
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.logo-text{
+  font-family:'Press Start 2P',monospace;font-weight:400;font-size:15px;
+  color:var(--gold);letter-spacing:2px;
+  text-shadow:2px 2px 0 #000,3px 3px 0 var(--gold-3);
+}
+.brand-copy{
+  font-family:'Handjet',monospace;font-size:11px;color:var(--text-3);
+  letter-spacing:2px;margin-top:6px;font-weight:500;
+}
+.spacer{flex:1}
+.status-badge{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 14px;background:var(--surface);
+  border:3px solid var(--border-2);
+  font-size:14px;color:var(--text-2);font-weight:600;letter-spacing:1px;
+  box-shadow:3px 3px 0 #000;
+}
+.status-dot{
+  width:10px;height:10px;background:var(--text-3);
+  box-shadow:0 0 8px currentColor;
+}
+.status-badge.ok{border-color:var(--green);color:var(--green)}
+.status-badge.ok .status-dot{background:var(--green);box-shadow:0 0 12px var(--green);animation:pulseDot 1.5s steps(2) infinite}
+.status-badge.err{border-color:var(--red);color:var(--red)}
+.status-badge.err .status-dot{background:var(--red);box-shadow:0 0 12px var(--red)}
+.status-badge.warn{border-color:var(--gold);color:var(--gold)}
+.status-badge.warn .status-dot{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.status-badge.loading{border-color:var(--cyan);color:var(--cyan)}
+.status-badge.loading .status-dot{background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulseDot .6s steps(2) infinite}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.4}}
+
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 18px;background:var(--surface);border:3px solid var(--border-2);
+  color:var(--text);font-family:'Handjet',monospace;font-size:16px;font-weight:600;
+  letter-spacing:1px;cursor:pointer;text-decoration:none;
+  box-shadow:4px 4px 0 #000;transition:all .15s steps(2);
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:2px 2px 0 #000}
+.btn svg{width:18px;height:18px;image-rendering:pixelated;flex-shrink:0}
+.btn-primary{border-color:var(--gold);color:var(--gold);background:rgba(255,204,0,.08)}
+.btn-primary:hover:not(:disabled){background:rgba(255,204,0,.18);box-shadow:6px 6px 0 #000, 0 0 24px rgba(255,204,0,.35)}
+.btn-success{border-color:var(--green);color:var(--green);background:rgba(34,197,94,.08)}
+.btn-success:hover:not(:disabled){background:rgba(34,197,94,.18);box-shadow:6px 6px 0 #000, 0 0 24px rgba(34,197,94,.35)}
+.btn-danger{border-color:var(--red);color:var(--red);background:rgba(239,68,68,.08)}
+.btn-danger:hover:not(:disabled){background:rgba(239,68,68,.18);box-shadow:6px 6px 0 #000, 0 0 24px rgba(239,68,68,.35)}
+.btn-ghost{border-color:var(--border-2);color:var(--text-2)}
+.btn-ghost:hover:not(:disabled){background:var(--surface-2);color:var(--text)}
+.btn-sm{padding:6px 12px;font-size:13px;border-width:2px;box-shadow:2px 2px 0 #000}
+.btn-sm:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:3px 3px 0 #000}
+
+main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-index:2}
+.page-title{
+  font-family:'Handjet',monospace;font-size:clamp(34px,5vw,56px);
+  font-weight:700;line-height:1.1;letter-spacing:2px;margin-bottom:8px;
+  color:var(--text);text-shadow:3px 3px 0 #000, 6px 6px 0 rgba(255,204,0,.1);
+}
+.page-title span{
+  background:linear-gradient(135deg,var(--gold-2),var(--gold),var(--gold-3));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(3px 3px 0 #000);
+}
+.page-sub{color:var(--text-2);font-size:17px;margin-bottom:24px;letter-spacing:.5px}
+
+.tabs{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;
+  border-bottom:3px solid var(--border);padding-bottom:14px;
+}
+.tab{
+  padding:11px 20px;background:var(--surface);border:3px solid var(--border-2);
+  color:var(--text-2);font-family:'Handjet',monospace;
+  font-size:16px;font-weight:600;letter-spacing:1px;cursor:pointer;
+  box-shadow:3px 3px 0 #000;transition:all .15s steps(2);
+  display:flex;align-items:center;gap:8px;
+}
+.tab:hover{background:var(--surface-2);color:var(--text);border-color:var(--gold-3)}
+.tab.active{
+  background:var(--gold);border-color:var(--gold-2);color:#000;
+  box-shadow:3px 3px 0 #000, 0 0 0 2px var(--gold-3), 0 0 20px rgba(255,204,0,.5);
+}
+.tab svg{width:16px;height:16px;image-rendering:pixelated}
+.tab-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:20px;height:20px;padding:0 6px;
+  background:var(--red);color:#fff;font-size:11px;font-weight:700;
+  box-shadow:1px 1px 0 #000;
+}
+.tab.active .tab-badge{background:#000;color:var(--gold)}
+
+.panel{
+  display:none;background:var(--surface);border:3px solid var(--border-2);
+  padding:24px;box-shadow:6px 6px 0 #000;animation:fadeUp .3s steps(3);
+}
+.panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.section-title{
+  font-family:'Handjet',monospace;font-size:22px;font-weight:700;
+  margin-bottom:16px;color:var(--gold);letter-spacing:1px;
+  text-shadow:2px 2px 0 #000, 0 0 12px rgba(255,204,0,.4);
+  display:flex;align-items:center;gap:10px;
+}
+.section-title svg{width:22px;height:22px;image-rendering:pixelated;filter:drop-shadow(0 0 4px var(--gold))}
+
+/* ═══ Stats Row ═══ */
+.stats-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  margin-bottom:20px;
+}
+.stat-card{
+  padding:14px 16px;background:var(--surface-2);
+  border:3px solid var(--border-2);box-shadow:4px 4px 0 #000;
+  display:flex;align-items:center;gap:12px;
+}
+.stat-icon{
+  width:40px;height:40px;background:var(--gold);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:2px 2px 0 #000,inset 0 0 0 2px #000;
+}
+.stat-icon svg{width:22px;height:22px;image-rendering:pixelated}
+.stat-info{flex:1;min-width:0}
+.stat-value{
+  font-family:'Press Start 2P',monospace;font-size:18px;
+  color:var(--gold-2);line-height:1;margin-bottom:6px;
+  text-shadow:2px 2px 0 #000;
+}
+.stat-label{
+  font-size:13px;color:var(--text-3);letter-spacing:1px;
+}
+
+/* ═══ Toolbar ═══ */
+.toolbar{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;
+  padding:12px;background:var(--surface-2);border:2px solid var(--border-2);
+  box-shadow:3px 3px 0 #000;
+}
+.toolbar input, .toolbar select{
+  padding:8px 12px;background:var(--surface);border:2px solid var(--border-2);
+  color:var(--text);font-family:'Handjet',monospace;font-size:15px;
+  font-weight:500;letter-spacing:.5px;box-shadow:2px 2px 0 #000;
+}
+.toolbar input:focus, .toolbar select:focus{
+  outline:none;border-color:var(--gold);background:var(--surface-3);
+}
+.toolbar input::placeholder{color:var(--text-3)}
+.toolbar input.search-input{flex:1;min-width:200px}
+.toolbar select{cursor:pointer;min-width:140px}
+
+/* ═══ Games List ═══ */
+.games-list{display:flex;flex-direction:column;gap:10px}
+.game-item{
+  background:var(--surface-2);border:3px solid var(--border-2);
+  padding:12px;display:flex;gap:14px;
+  box-shadow:4px 4px 0 #000;cursor:pointer;
+  transition:all .15s steps(2);position:relative;
+  animation:fadeUp .3s steps(3) backwards;
+}
+.game-item:hover{
+  transform:translate(-2px,-2px);border-color:var(--gold-3);
+  box-shadow:6px 6px 0 #000, 0 0 20px rgba(255,204,0,.15);
+}
+.game-item-cover{
+  width:70px;height:92px;flex-shrink:0;
+  background:var(--surface);border:2px solid var(--border);
+  overflow:hidden;position:relative;
+}
+.game-item-cover img{
+  width:100%;height:100%;object-fit:cover;image-rendering:pixelated;
+}
+.game-item-cover::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.3) 0 1px, transparent 1px 3px);
+  pointer-events:none;
+}
+.game-item-cover.empty{display:flex;align-items:center;justify-content:center}
+.game-item-cover.empty svg{width:32px;height:32px;opacity:.3}
+.game-item-info{flex:1;min-width:0}
+.game-item-name{
+  font-family:'Handjet',monospace;font-size:19px;font-weight:700;
+  color:var(--text);line-height:1.2;margin-bottom:6px;letter-spacing:.5px;
+  overflow:hidden;text-overflow:ellipsis;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+}
+.game-item-tags{
+  display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;
+}
+.tag{
+  padding:2px 7px;font-family:'Handjet',monospace;font-size:11px;
+  font-weight:600;letter-spacing:.5px;border:2px solid;background:#000;
+}
+.tag.ps5,.tag.ps4,.tag.ps3{color:#7bc4ff;border-color:#0070d1}
+.tag.xsx,.tag.xone{color:#7af07a;border-color:#107c10}
+.tag.pc{color:#d0d0dd;border-color:#8c8ca0}
+.tag.switch{color:#ff6b74;border-color:#e60012}
+.tag.ios{color:#e0e0e8;border-color:#b4b4be}
+.tag.android{color:#bce259;border-color:#a4c639}
+.game-item-meta{
+  font-size:13px;color:var(--text-3);letter-spacing:.5px;
+  display:flex;gap:12px;flex-wrap:wrap;
+}
+.game-item-meta span{color:var(--gold-3)}
+.game-item-actions{
+  display:flex;flex-direction:column;gap:6px;flex-shrink:0;
+  justify-content:center;
+}
+.game-item-actions button{
+  padding:5px 10px;background:var(--surface);border:2px solid var(--border-2);
+  color:var(--text-2);font-family:'Handjet',monospace;font-size:12px;
+  font-weight:600;cursor:pointer;letter-spacing:.5px;
+  box-shadow:2px 2px 0 #000;transition:all .15s steps(2);
+  display:flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.game-item-actions button:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 #000}
+.game-item-actions .edit{color:var(--gold);border-color:var(--gold)}
+.game-item-actions .edit:hover{background:rgba(255,204,0,.15)}
+.game-item-actions .del{color:var(--red);border-color:var(--red)}
+.game-item-actions .del:hover{background:rgba(239,68,68,.15)}
+.game-item-actions button svg{width:11px;height:11px;image-rendering:pixelated}
+
+.empty-state{
+  text-align:center;padding:60px 20px;color:var(--text-3);
+  font-size:17px;letter-spacing:1px;
+}
+.empty-state .big{
+  font-family:'Handjet',monospace;font-size:32px;font-weight:700;
+  color:var(--gold);margin-bottom:12px;
+  text-shadow:2px 2px 0 #000, 0 0 16px rgba(255,204,0,.5);
+  letter-spacing:2px;
+}
+.empty-state .hint{
+  font-size:14px;color:var(--text-3);margin-top:16px;
+  padding:12px 18px;background:var(--surface-2);border:2px dashed var(--border-2);
+  display:inline-block;
+}
+.empty-state .retry-btn{margin-top:16px}
+
+/* ═══ Forms ═══ */
+.field-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field-group label{
+  font-size:14px;color:var(--text-2);font-weight:600;letter-spacing:1px;
+}
+.field-group label .req{color:var(--red);margin-right:2px}
+.field-group input,
+.field-group textarea,
+.field-group select{
+  padding:10px 12px;background:var(--surface-2);
+  border:3px solid var(--border-2);
+  color:var(--text);font-family:'Handjet',monospace;font-size:16px;
+  font-weight:500;letter-spacing:.5px;
+  box-shadow:3px 3px 0 #000;transition:all .15s steps(2);
+  width:100%;
+}
+.field-group input:focus,
+.field-group textarea:focus,
+.field-group select:focus{
+  outline:none;border-color:var(--gold);background:var(--surface-3);
+  box-shadow:3px 3px 0 #000, 0 0 16px rgba(255,204,0,.4);
+}
+.field-group input::placeholder{color:var(--text-3)}
+.field-group textarea{resize:vertical;min-height:80px}
+.field-group small{font-size:12px;color:var(--text-3);letter-spacing:.5px;margin-top:2px}
+.field-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.field-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.input-wrap{position:relative}
+.input-wrap input{padding-left:42px}
+.input-toggle{
+  position:absolute;top:50%;left:6px;transform:translateY(-50%);
+  width:28px;height:28px;background:var(--surface);border:2px solid var(--border-2);
+  color:var(--text-3);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:2px 2px 0 #000;
+}
+.input-toggle:hover{color:var(--gold);border-color:var(--gold)}
+
+@media(max-width:700px){
+  .field-row, .field-row-2{grid-template-columns:1fr}
+}
+
+.platforms-grid{
+  display:grid;grid-template-columns:repeat(auto-fill, minmax(130px,1fr));
+  gap:8px;margin-bottom:16px;
+}
+.platform-check{
+  display:flex;align-items:center;gap:8px;padding:9px 12px;
+  background:var(--surface-2);border:2px solid var(--border-2);
+  cursor:pointer;box-shadow:3px 3px 0 #000;
+  transition:all .15s steps(2);font-size:15px;font-weight:600;letter-spacing:.5px;
+}
+.platform-check:hover{background:var(--surface-3);border-color:var(--gold-3)}
+.platform-check input{display:none}
+.platform-check .check-box{
+  width:16px;height:16px;background:var(--surface);
+  border:2px solid var(--text-3);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s steps(2);
+}
+.platform-check .check-box::after{
+  content:'';width:8px;height:8px;background:var(--gold);
+  opacity:0;transform:scale(0);transition:all .15s steps(2);
+  box-shadow:0 0 8px var(--gold);
+}
+.platform-check.on{border-color:var(--gold);background:rgba(255,204,0,.06)}
+.platform-check input:checked ~ .check-box{border-color:var(--gold)}
+.platform-check input:checked ~ .check-box::after{opacity:1;transform:scale(1)}
+
+.region-block{
+  background:var(--surface-2);border:2px solid var(--border-2);
+  padding:16px;margin-bottom:14px;box-shadow:3px 3px 0 #000;
+  animation:fadeUp .25s steps(3);position:relative;
+}
+.region-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:12px;padding-bottom:10px;
+  border-bottom:2px solid var(--border);
+}
+.region-num{
+  font-family:'Press Start 2P',monospace;font-size:11px;
+  color:var(--gold-2);letter-spacing:1px;
+  text-shadow:0 0 8px var(--gold);
+}
+.region-num b{color:var(--gold)}
+.remove-region{
+  width:28px;height:28px;background:var(--surface);
+  border:2px solid var(--red);color:var(--red);
+  font-size:16px;cursor:pointer;font-family:Arial,sans-serif;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:2px 2px 0 #000;transition:all .15s steps(2);line-height:1;
+}
+.remove-region:hover{background:var(--red);color:#000;transform:rotate(90deg)}
+
+.add-region-btn{
+  width:100%;padding:12px;background:var(--surface-2);
+  border:3px dashed var(--gold-3);color:var(--gold);
+  font-family:'Handjet',monospace;font-size:16px;font-weight:600;
+  cursor:pointer;letter-spacing:1px;transition:all .15s steps(2);
+  box-shadow:3px 3px 0 #000;
+}
+.add-region-btn:hover{
+  background:var(--surface-3);border-color:var(--gold);color:var(--gold-2);
+  box-shadow:3px 3px 0 #000, 0 0 16px rgba(255,204,0,.3);
+}
+
+.cover-preview{
+  width:100%;max-width:180px;aspect-ratio:3/4;
+  background:var(--surface-2);border:3px solid var(--border-2);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:4px 4px 0 #000;overflow:hidden;
+  position:relative;margin-top:8px;
+}
+.cover-preview::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.3) 0 1px, transparent 1px 3px);
+  pointer-events:none;
+}
+.cover-preview img{
+  width:100%;height:100%;object-fit:cover;
+  image-rendering:pixelated;display:block;
+}
+.cover-preview .empty{
+  color:var(--text-3);font-size:13px;text-align:center;
+  padding:10px;letter-spacing:1px;
+}
+
+.form-actions{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;
+  padding-top:16px;border-top:2px solid var(--border);
+}
+
+/* ═══ Modal ═══ */
+.modal-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(4,4,10,.92);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity .2s steps(3);
+}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal{
+  background:var(--surface);border:3px solid var(--gold);border-radius:0;
+  width:100%;max-width:640px;max-height:90vh;overflow-y:auto;
+  position:relative;transform:scale(.94) translateY(10px);
+  transition:transform .2s steps(4);
+  box-shadow:10px 10px 0 #000, 0 0 0 3px var(--gold-3), 0 0 60px rgba(255,204,0,.25);
+}
+.modal-overlay.open .modal{transform:scale(1) translateY(0)}
+.modal-sm{max-width:420px}
+.modal-close{
+  position:absolute;top:8px;left:8px;width:38px;height:38px;
+  background:var(--surface-3);border:3px solid var(--gold-3);border-radius:0;
+  color:var(--gold);font-size:20px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;z-index:10;
+  font-family:'Press Start 2P',monospace;line-height:1;
+  box-shadow:3px 3px 0 #000;transition:all .15s steps(2);
+}
+.modal-close:hover{
+  background:var(--red);color:#fff;border-color:var(--red);
+  transform:translate(-2px,-2px);box-shadow:5px 5px 0 #000;
+}
+.modal-cover-wrap{
+  background:radial-gradient(ellipse at center,#1a1a2e 0%,#0a0a14 100%);
+  padding:26px 24px;display:flex;align-items:center;justify-content:center;
+  min-height:220px;border-bottom:3px solid var(--border);position:relative;
+}
+.modal-cover-wrap::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.3) 0 1px, transparent 1px 3px);
+  pointer-events:none;
+}
+.modal-cover{
+  max-width:100%;max-height:40vh;object-fit:contain;image-rendering:pixelated;
+  box-shadow:6px 6px 0 #000, 0 0 0 3px var(--gold-3);display:block;
+  position:relative;z-index:1;
+}
+.modal-body{padding:20px 22px 24px}
+.modal-title{
+  font-family:'Handjet',monospace;font-size:28px;font-weight:700;
+  margin-bottom:14px;line-height:1.15;text-align:center;color:var(--gold-2);
+  text-shadow:3px 3px 0 #000;letter-spacing:1px;
+}
+.modal-actions{
+  display:flex;gap:10px;margin-top:18px;padding-top:16px;
+  border-top:2px solid var(--border);flex-wrap:wrap;
+}
+.modal-actions .btn{flex:1;justify-content:center;min-width:120px}
+
+/* Detail specific */
+.detail-header{
+  display:flex;gap:16px;margin-bottom:16px;padding-bottom:16px;
+  border-bottom:2px solid var(--border);
+}
+.detail-cover{
+  width:100px;height:132px;flex-shrink:0;
+  background:var(--surface-2);border:2px solid var(--border-2);
+  overflow:hidden;position:relative;
+}
+.detail-cover img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.detail-cover::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.3) 0 1px, transparent 1px 3px);
+  pointer-events:none;
+}
+.detail-info{flex:1;min-width:0}
+.detail-name{
+  font-family:'Handjet',monospace;font-size:22px;font-weight:700;
+  color:var(--text);margin-bottom:8px;line-height:1.2;letter-spacing:.5px;
+}
+.detail-platforms{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.detail-meta{font-size:13px;color:var(--text-3);letter-spacing:.5px;line-height:1.7}
+.detail-meta span{color:var(--gold-3)}
+
+.detail-section-title{
+  font-family:'Handjet',monospace;font-size:16px;font-weight:700;
+  color:var(--gold-2);margin-bottom:10px;letter-spacing:1px;
+  text-shadow:1px 1px 0 #000;
+}
+.detail-regions{display:flex;flex-direction:column;gap:8px}
+.detail-region{
+  padding:10px 12px;background:var(--surface-2);
+  border-left:4px solid var(--gold-3);
+  box-shadow:2px 2px 0 #000;
+}
+.detail-region-head{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:8px;flex-wrap:wrap;gap:6px;
+}
+.detail-region-name{
+  font-family:'Handjet',monospace;font-size:15px;font-weight:700;
+  color:var(--gold-2);letter-spacing:.5px;
+}
+.detail-region-code{
+  font-size:11px;padding:2px 6px;background:#000;color:var(--gold-3);
+  font-family:'Handjet',monospace;letter-spacing:1px;
+}
+.detail-links{display:flex;gap:6px;flex-wrap:wrap}
+.detail-links a{
+  padding:4px 10px;background:var(--surface);border:2px solid var(--border-2);
+  color:var(--text-2);font-size:12px;font-weight:600;text-decoration:none;
+  letter-spacing:.5px;box-shadow:2px 2px 0 #000;transition:all .15s steps(2);
+  font-family:'Handjet',monospace;
+}
+.detail-links a:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 #000}
+.detail-links a.base{color:var(--gold);border-color:var(--gold-3)}
+.detail-links a.base:hover{background:rgba(255,204,0,.15)}
+.detail-links a.upd{color:var(--green);border-color:#006633}
+.detail-links a.upd:hover{background:rgba(34,197,94,.15)}
+.detail-links a.dlc{color:#b76aff;border-color:#6a3aaa}
+.detail-links a.dlc:hover{background:rgba(183,106,255,.15)}
+.detail-links a.arb{color:var(--amber);border-color:#aa7700}
+.detail-links a.arb:hover{background:rgba(245,158,11,.15)}
+
+.warning-box{
+  padding:12px 14px;background:rgba(239,68,68,.08);
+  border-left:4px solid var(--red);
+  color:var(--text-2);font-size:14px;letter-spacing:.5px;
+  margin-bottom:16px;box-shadow:3px 3px 0 #000;
+}
+.warning-box b{color:var(--red)}
+.warning-box .game-name{color:var(--gold-2);font-weight:700}
+
+.alert{
+  padding:12px 14px;background:var(--surface-2);
+  border-left:4px solid var(--gold);
+  color:var(--text-2);font-size:14px;letter-spacing:.5px;
+  margin-bottom:16px;box-shadow:3px 3px 0 #000;
+}
+.alert.warn{border-color:var(--amber);color:var(--amber)}
+.alert b{color:var(--gold);font-weight:700}
+.alert code{color:var(--gold-2);background:#000;padding:1px 6px;font-family:'Handjet',monospace}
+
+/* Toast */
+.toast-container{
+  position:fixed;bottom:20px;left:20px;z-index:10000;
+  display:flex;flex-direction:column;gap:8px;pointer-events:none;
+}
+.toast{
+  padding:12px 18px;background:var(--surface);
+  border:3px solid var(--gold);color:var(--gold);
+  font-family:'Handjet',monospace;font-size:16px;font-weight:600;
+  box-shadow:4px 4px 0 #000, 0 0 24px rgba(255,204,0,.3);
+  letter-spacing:1px;max-width:340px;
+  animation:toastIn .25s steps(4);pointer-events:auto;
+}
+.toast.success{border-color:var(--green);color:var(--green);box-shadow:4px 4px 0 #000, 0 0 24px rgba(34,197,94,.3)}
+.toast.error{border-color:var(--red);color:var(--red);box-shadow:4px 4px 0 #000, 0 0 24px rgba(239,68,68,.3)}
+.toast.info{border-color:var(--gold);color:var(--gold-2);box-shadow:4px 4px 0 #000, 0 0 24px rgba(255,204,0,.3)}
+@keyframes toastIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+
+.loading-bar{
+  position:fixed;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--gold-2),var(--gold),transparent);
+  background-size:200% 100%;z-index:10001;display:none;
+  animation:loadingAnim 1s linear infinite;
+}
+.loading-bar.on{display:block}
+@keyframes loadingAnim{0%{background-position:0% 0}100%{background-position:200% 0}}
+
+.spinner{
+  width:16px;height:16px;border:2px solid var(--border);
+  border-top-color:var(--gold);border-right-color:var(--gold-2);
+  animation:spin2 .7s steps(8) infinite;
+  display:inline-block;vertical-align:middle;
+}
+@keyframes spin2{to{transform:rotate(360deg)}}
+
+@media(max-width:768px){
+  header{padding:10px 14px;gap:10px}
+  .logo-text{font-size:12px;letter-spacing:1.5px}
+  .brand-copy{font-size:9px}
+  .logo-mark{width:38px;height:38px}
+  .logo-mark svg{width:22px;height:22px}
+  .status-badge{font-size:12px;padding:6px 10px}
+  main{padding:20px 14px 60px}
+  .panel{padding:16px}
+  .tabs{gap:6px}
+  .tab{padding:8px 14px;font-size:14px}
+  .section-title{font-size:18px}
+  .stats-row{grid-template-columns:1fr;gap:8px}
+  .stat-card{padding:10px 12px}
+  .stat-value{font-size:15px}
+  .game-item{flex-direction:column}
+  .game-item-cover{width:100%;height:150px}
+  .game-item-actions{flex-direction:row;justify-content:center}
+  .detail-header{flex-direction:column;align-items:center;text-align:center}
+  .detail-cover{width:120px;height:160px}
+  .modal-title{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<div class="scan-beam"></div>
+<div class="crt-overlay"></div>
+<div class="loading-bar" id="loadingBar"></div>
+
+<header>
+  <a href="#" class="brand">
+    <div class="logo-mark">
+      <svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+        <g fill="#08080f">
+          <rect x="1" y="0" width="5" height="1"/>
+          <rect x="1" y="0" width="1" height="7"/>
+          <rect x="5" y="0" width="1" height="3"/>
+          <rect x="5" y="4" width="1" height="3"/>
+          <rect x="1" y="3" width="4" height="1"/>
+          <rect x="1" y="6" width="5" height="1"/>
+        </g>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <div class="logo-text">BekEs</div>
+      <div class="brand-copy">بيكاس | B6_7E</div>
+    </div>
+  </a>
+  <div class="spacer"></div>
+  <div class="status-badge warn" id="statusBadge">
+    <span class="status-dot"></span>
+    <span id="statusText">غير متصل</span>
+  </div>
+  <button class="btn btn-sm" id="refreshBtn" title="مزامنة مع GitHub">
+    <svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges"><rect x="3" y="0" width="2" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="3"/><rect x="7" y="2" width="1" height="3"/><rect x="1" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="3" y="6" width="2" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/></svg>
+    مزامنة
+  </button>
+</header>
+
+<main>
+  <h1 class="page-title">لوحة <span>التحكم</span></h1>
+  <p class="page-sub">تحكم كامل بألعابك — إضافة، تعديل، حذف — مع مزامنة تلقائية إلى GitHub</p>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="games">
+      <svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges"><rect x="1" y="0" width="6" height="1"/><rect x="0" y="1" width="1" height="6"/><rect x="7" y="1" width="1" height="6"/><rect x="1" y="7" width="6" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="3" y="5" width="2" height="1"/></svg>
+      الألعاب <span class="tab-badge" id="gamesBadge">0</span>
+    </button>
+    <button class="tab" data-tab="add">
+      <svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges"><rect x="3" y="1" width="2" height="6"/><rect x="1" y="3" width="6" height="2"/></svg>
+      إضافة لعبة
+    </button>
+    <button class="tab" data-tab="settings">
+      <svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges"><rect x="2" y="0" width="4" height="1"/><rect x="2" y="7" width="4" height="1"/><rect x="0" y="2" width="1" height="4"/><rect x="7" y="2" width="1" height="4"/><rect x="1" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="3" y="3" width="2" height="2"/></svg>
+      الإعدادات
+    </button>
+  </div>
+
+  <!-- ══════════ Games Panel ══════════ -->
+  <div class="panel active" id="panel-games">
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 8 8" fill="#000" shape-rendering="crispEdges"><rect x="1" y="1" width="6" height="1"/><rect x="0" y="2" width="1" height="4"/><rect x="7" y="2" width="1" height="4"/><rect x="1" y="6" width="6" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="3" y="5" width="2" height="1"/></svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" id="statGames">0</div>
+          <div class="stat-label">لعبة</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 8 8" fill="#000" shape-rendering="crispEdges"><rect x="1" y="0" width="6" height="1"/><rect x="0" y="1" width="1" height="6"/><rect x="7" y="1" width="1" height="6"/><rect x="1" y="7" width="6" height="1"/></svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" id="statRegions">0</div>
+          <div class="stat-label">ريجين</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 8 8" fill="#000" shape-rendering="crispEdges"><rect x="2" y="0" width="4" height="1"/><rect x="1" y="1" width="1" height="2"/><rect x="6" y="1" width="1" height="2"/><rect x="0" y="2" width="8" height="1"/><rect x="0" y="5" width="8" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="3" y="4" width="2" height="1"/></svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" id="statPlatforms">0</div>
+          <div class="stat-label">منصة</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" class="search-input" id="searchGames" placeholder="🔍 ابحث عن لعبة...">
+      <select id="sortGames">
+        <option value="newest">الأحدث أولاً</option>
+        <option value="oldest">الأقدم أولاً</option>
+        <option value="name-asc">الاسم (أ → ي)</option>
+        <option value="name-desc">الاسم (ي → أ)</option>
+      </select>
+      <button class="btn btn-sm btn-ghost" id="syncBtn">
+        <svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges"><rect x="3" y="0" width="2" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="3"/><rect x="7" y="2" width="1" height="3"/><rect x="1" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="3" y="6" width="2" height="1"/></svg>
+        مزامنة
+      </button>
+    </div>
+
+    <div id="gamesContainer">
+      <div class="empty-state">
+        <div class="big">◈ لا توجد ألعاب ◈</div>
+        اضبط إعدادات GitHub أولاً أو أضف لعبة جديدة
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ Add/Edit Panel ══════════ -->
+  <div class="panel" id="panel-add">
+    <div class="section-title">
+      <svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges"><rect x="3" y="1" width="2" height="6"/><rect x="1" y="3" width="6" height="2"/></svg>
+      <span id="formTitleText">إضافة لعبة جديدة</span>
+    </div>
+
+    <input type="hidden" id="editingId" value="">
+
+    <div class="field-row-2">
+      <div class="field-group">
+        <label>اسم اللعبة <span class="req">*</span></label>
+        <input type="text" id="gameName" placeholder="مثال: Elden Ring">
+      </div>
+      <div class="field-group">
+        <label>رابط الغلاف <span class="req">*</span></label>
+        <input type="text" id="gameCover" placeholder="https://example.com/cover.jpg">
+        <div class="cover-preview" id="coverPreview">
+          <div class="empty">لا يوجد غلاف</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>المنصات</label>
+      <div class="platforms-grid" id="platformsGrid"></div>
+    </div>
+
+    <div class="field-group">
+      <label style="font-size:16px;color:var(--gold-2);margin-bottom:6px">📦 الريجينات</label>
+      <div id="regionsContainer"></div>
+      <button type="button" class="add-region-btn" id="addRegionBtn">+ إضافة ريجين آخر</button>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" id="saveGameBtn">
+        <svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges"><rect x="0" y="0" width="6" height="1"/><rect x="0" y="1" width="1" height="6"/><rect x="0" y="7" width="6" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="1" y="2" width="4" height="3"/><rect x="2" y="6" width="2" height="1"/></svg>
+        <span id="saveBtnText">حفظ ورفع إلى GitHub</span>
+      </button>
+      <button class="btn btn-ghost" id="cancelEditBtn" style="display:none">إلغاء التعديل</button>
+    </div>
+  </div>
+
+  <!-- ══════════ Settings Panel ══════════ -->
+  <div class="panel" id="panel-settings">
+    <div class="section-title">
+      <svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges"><rect x="2" y="0" width="4" height="1"/><rect x="2" y="7" width="4" height="1"/><rect x="0" y="2" width="1" height="4"/><rect x="7" y="2" width="1" height="4"/><rect x="3" y="3" width="2" height="2"/></svg>
+      إعدادات GitHub
+    </div>
+
+    <div class="alert warn">
+      <b>⚠ ملاحظة أمنية:</b> التوكن يُحفظ في متصفحك (localStorage) ويُرسل مباشرة إلى GitHub API.
+      استخدم <code>Fine-grained token</code> بصلاحيات <code>Contents: Read &amp; Write</code> على المستودع فقط —
+      ولا تشارك هذا الملف مع أحد بعد حفظ التوكن.
+    </div>
+
+    <div class="field-row-2">
+      <div class="field-group">
+        <label>اسم المستخدم في GitHub <span class="req">*</span></label>
+        <input type="text" id="ghUser" placeholder="username" autocomplete="off">
+      </div>
+      <div class="field-group">
+        <label>المستودع (owner/repo) <span class="req">*</span></label>
+        <input type="text" id="ghRepo" placeholder="username/repo-name" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>التوكن الشخصي (Personal Access Token) <span class="req">*</span></label>
+      <div class="input-wrap">
+        <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx أو github_pat_..." autocomplete="off">
+        <button type="button" class="input-toggle" id="toggleToken" title="إظهار/إخفاء">👁</button>
+      </div>
+      <small>أنشئ توكن من: GitHub → Settings → Developer settings → Personal access tokens</small>
+    </div>
+
+    <div class="field-row-2">
+      <div class="field-group">
+        <label>الفرع (Branch)</label>
+        <input type="text" id="ghBranch" placeholder="main" value="main">
+      </div>
+      <div class="field-group">
+        <label>مسار الملف</label>
+        <input type="text" id="ghPath" placeholder="games.json" value="games.json">
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" id="saveSettingsBtn">
+        <svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges"><rect x="0" y="0" width="6" height="1"/><rect x="0" y="1" width="1" height="6"/><rect x="0" y="7" width="6" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="1" y="2" width="4" height="3"/></svg>
+        حفظ ومزامنة
+      </button>
+      <button class="btn btn-success" id="testConnectionBtn">اختبار الاتصال</button>
+      <button class="btn btn-danger" id="clearSettingsBtn">مسح البيانات</button>
+    </div>
+  </div>
+</main>
+
+<!-- ══════════ Game Details Modal ══════════ -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <button class="modal-close" id="closeDetailBtn" aria-label="إغلاق">×</button>
+    <div class="modal-body">
+      <div class="detail-header">
+        <div class="detail-cover" id="detailCover"></div>
+        <div class="detail-info">
+          <h2 class="detail-name" id="detailName"></h2>
+          <div class="detail-platforms" id="detailPlatforms"></div>
+          <div class="detail-meta" id="detailMeta"></div>
+        </div>
+      </div>
+      <div class="detail-section-title">📦 الريجينات</div>
+      <div class="detail-regions" id="detailRegions"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="detailEditBtn">✎ تعديل</button>
+        <button class="btn btn-danger" id="detailDeleteBtn">✕ حذف</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ Delete Confirmation Modal ══════════ -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal modal-sm">
+    <div class="modal-body">
+      <h2 class="modal-title" style="color:var(--red)">⚠ تأكيد الحذف</h2>
+      <div class="warning-box">
+        هل أنت متأكد من حذف اللعبة <span class="game-name" id="deleteGameName"></span>؟
+        <br><br>
+        <b>لا يمكن التراجع.</b> سيتم حذفها من <code>games.json</code> في GitHub.
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="confirmDeleteBtn">نعم، احذف نهائياً</button>
+        <button class="btn btn-ghost" id="cancelDeleteBtn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  Utilities
+// ═══════════════════════════════════════════════════════
+const $ = id => document.getElementById(id);
+const esc = s => String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function b64Encode(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function b64Decode(b64){
+  const bin = atob(b64.replace(/\s/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function toast(msg, type='info', duration=3500){
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = msg;
+  $('toastContainer').appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateX(-20px)';
+    el.style.transition = 'all .25s steps(3)';
+    setTimeout(() => el.remove(), 260);
+  }, duration);
+}
+
+function setLoading(on){ $('loadingBar').classList.toggle('on', on); }
+function setStatus(state, text){
+  const badge = $('statusBadge');
+  badge.className = 'status-badge ' + state;
+  $('statusText').textContent = text;
+}
+
+// ═══════════════════════════════════════════════════════
+//  Settings
+// ═══════════════════════════════════════════════════════
+const SETTINGS_KEY = 'bekes_gh_settings';
+let settings = { user:'', token:'', repo:'', branch:'main', path:'games.json' };
+
+function loadSettings(){
+  try{
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    if (raw) settings = { ...settings, ...JSON.parse(raw) };
+  }catch(e){}
+  $('ghUser').value = settings.user || '';
+  $('ghRepo').value = settings.repo || '';
+  $('ghToken').value = settings.token || '';
+  $('ghBranch').value = settings.branch || 'main';
+  $('ghPath').value = settings.path || 'games.json';
+}
+function saveSettingsToStorage(){ localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
+function clearSettings(){
+  localStorage.removeItem(SETTINGS_KEY);
+  settings = { user:'', token:'', repo:'', branch:'main', path:'games.json' };
+  loadSettings();
+  state.games = [];
+  state.sha = null;
+  renderGames();
+  setStatus('warn', 'غير متصل');
+}
+
+// ═══════════════════════════════════════════════════════
+//  GitHub API
+// ═══════════════════════════════════════════════════════
+function ghHeaders(){
+  return {
+    'Authorization': 'Bearer ' + settings.token,
+    'Accept': 'application/vnd.github+json',
+    'Content-Type': 'application/json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+}
+
+async function ghGetFile(){
+  const url = `https://api.github.com/repos/${settings.repo}/contents/${encodeURIComponent(settings.path)}?ref=${encodeURIComponent(settings.branch)}`;
+  const res = await fetch(url, { headers: ghHeaders() });
+  if (res.status === 404) return { sha:null, data:{ games:[] } };
+  if (res.status === 401) throw new Error('التوكن غير صالح أو منتهي');
+  if (res.status === 403) throw new Error('لا تملك صلاحية الوصول للمستودع');
+  if (res.status === 404) throw new Error('المستودع غير موجود');
+  if (!res.ok){
+    const err = await res.json().catch(()=>({message: res.statusText}));
+    throw new Error(err.message || ('HTTP ' + res.status));
+  }
+  const json = await res.json();
+  const content = b64Decode(json.content || '');
+  let parsed;
+  try { parsed = JSON.parse(content); } catch(e){ parsed = { games:[] }; }
+  if (!parsed || typeof parsed !== 'object') parsed = { games:[] };
+  if (!Array.isArray(parsed.games)) parsed.games = [];
+  return { sha: json.sha, data: parsed };
+}
+
+async function ghPutFile(data, sha, commitMsg){
+  const url = `https://api.github.com/repos/${settings.repo}/contents/${encodeURIComponent(settings.path)}`;
+  const content = b64Encode(JSON.stringify(data, null, 2));
+  const body = {
+    message: commitMsg || 'Update games.json via BekEs panel',
+    content: content,
+    branch: settings.branch
+  };
+  if (sha) body.sha = sha;
+  const res = await fetch(url, {
+    method: 'PUT',
+    headers: ghHeaders(),
+    body: JSON.stringify(body)
+  });
+  if (!res.ok){
+    if (res.status === 409) throw new Error('تعارض في الملف — حدّث الصفحة وأعد المحاولة');
+    if (res.status === 401) throw new Error('التوكن غير صالح');
+    if (res.status === 403) throw new Error('لا تملك صلاحية الكتابة');
+    const err = await res.json().catch(()=>({message: res.statusText}));
+    throw new Error(err.message || ('HTTP ' + res.status));
+  }
+  return await res.json();
+}
+
+async function testConnection(silent = false){
+  if (!settings.repo || !settings.token || !settings.user){
+    if (!silent) toast('أكمل بيانات GitHub أولاً', 'error');
+    return false;
+  }
+  if (!silent) setLoading(true);
+  try {
+    const res = await fetch(`https://api.github.com/repos/${settings.repo}`, { headers: ghHeaders() });
+    if (!res.ok){
+      if (res.status === 401) throw new Error('التوكن غير صالح');
+      if (res.status === 404) throw new Error('المستودع غير موجود');
+      const err = await res.json().catch(()=>({message: res.statusText}));
+      throw new Error(err.message || ('HTTP ' + res.status));
+    }
+    const repo = await res.json();
+    if (!silent) toast('متصل: ' + repo.full_name, 'success');
+    setStatus('ok', 'متصل');
+    return true;
+  } catch(err){
+    if (!silent) toast('فشل الاتصال: ' + err.message, 'error');
+    setStatus('err', 'خطأ في الاتصال');
+    return false;
+  } finally {
+    if (!silent) setLoading(false);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  State
+// ═══════════════════════════════════════════════════════
+let state = {
+  games: [],
+  sha: null,
+  editingId: null,
+  loadError: null,
+  pendingDeleteId: null,
+  detailGameId: null
+};
+
+// ═══════════════════════════════════════════════════════
+//  Load games — AUTO DETECTION
+// ═══════════════════════════════════════════════════════
+async function loadGames(showToast = true){
+  if (!settings.repo || !settings.token){
+    setStatus('warn', 'أكمل الإعدادات');
+    renderGames();
+    return;
+  }
+  setLoading(true);
+  setStatus('loading', 'جاري المزامنة...');
+  state.loadError = null;
+  try {
+    const { sha, data } = await ghGetFile();
+    state.sha = sha;
+    state.games = data.games || [];
+    setStatus('ok', 'متصل');
+    renderGames();
+    if (showToast) toast('تمت مزامنة ' + state.games.length + ' لعبة', 'success');
+  } catch(err){
+    state.loadError = err.message;
+    setStatus('err', 'فشل التحميل');
+    if (showToast) toast('فشل المزامنة: ' + err.message, 'error');
+    renderGames();
+  } finally {
+    setLoading(false);
+  }
+}
+
+async function saveToGithub(commitMsg){
+  if (!settings.repo || !settings.token){
+    toast('أكمل إعدادات GitHub أولاً', 'error');
+    return false;
+  }
+  setLoading(true);
+  try {
+    const fresh = await ghGetFile();
+    const payload = { games: state.games };
+    await ghPutFile(payload, fresh.sha, commitMsg);
+    state.sha = fresh.sha;
+    toast('تم الرفع إلى GitHub ✓', 'success');
+    setStatus('ok', 'متصل');
+    return true;
+  } catch(err){
+    toast('فشل الرفع: ' + err.message, 'error');
+    setStatus('err', 'فشل الرفع');
+    return false;
+  } finally {
+    setLoading(false);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  Filtering & Sorting
+// ═══════════════════════════════════════════════════════
+function getFilteredGames(){
+  const q = ($('searchGames').value || '').toLowerCase().trim();
+  const sort = $('sortGames').value;
+  let list = [...state.games];
+  if (q) list = list.filter(g => (g.name||'').toLowerCase().includes(q));
+  if (sort === 'newest') {
+    // games are already inserted at front, so index 0 is newest
+    // but if added field exists, sort by it
+    list.sort((a,b) => (b.added||'').localeCompare(a.added||''));
+  } else if (sort === 'oldest') {
+    list.sort((a,b) => (a.added||'').localeCompare(b.added||''));
+  } else if (sort === 'name-asc') {
+    list.sort((a,b) => (a.name||'').localeCompare(b.name||'', 'ar'));
+  } else if (sort === 'name-desc') {
+    list.sort((a,b) => (b.name||'').localeCompare(a.name||'', 'ar'));
+  }
+  return list;
+}
+
+// ═══════════════════════════════════════════════════════
+//  Render games + stats
+// ═══════════════════════════════════════════════════════
+function renderGames(){
+  // Stats
+  const totalRegions = state.games.reduce((s,g) => s + ((g.regions||[]).length), 0);
+  const allPlats = new Set();
+  state.games.forEach(g => (g.platforms||[]).forEach(p => allPlats.add(p)));
+  $('statGames').textContent = state.games.length;
+  $('statRegions').textContent = totalRegions;
+  $('statPlatforms').textContent = allPlats.size;
+  $('gamesBadge').textContent = state.games.length;
+
+  const container = $('gamesContainer');
+
+  // Error state
+  if (state.loadError){
+    container.innerHTML = `<div class="empty-state">
+      <div class="big" style="color:var(--red)">✕ خطأ في المزامنة</div>
+      <div>${esc(state.loadError)}</div>
+      <div class="hint">تحقق من الإعدادات ثم أعد المحاولة</div>
+      <button class="btn btn-primary retry-btn" onclick="loadGames(true)">إعادة المحاولة</button>
+    </div>`;
+    return;
+  }
+
+  // Empty
+  if (!state.games.length){
+    container.innerHTML = `<div class="empty-state">
+      <div class="big">◈ لا توجد ألعاب ◈</div>
+      <div>لم يتم العثور على أي ألعاب في <code>games.json</code></div>
+      <div class="hint">اذهب إلى تبويب "إضافة لعبة" لإنشاء أول لعبة</div>
+    </div>`;
+    return;
+  }
+
+  // Filtered empty
+  const filtered = getFilteredGames();
+  if (!filtered.length){
+    container.innerHTML = `<div class="empty-state">
+      <div class="big">🔍 لا نتائج</div>
+      <div>لا توجد ألعاب تطابق بحثك</div>
+    </div>`;
+    return;
+  }
+
+  container.innerHTML = `<div class="games-list">${filtered.map((g, i) => `
+    <div class="game-item" data-id="${esc(g.id)}" style="animation-delay:${i*0.03}s">
+      <div class="game-item-cover ${g.cover ? '' : 'empty'}">
+        ${g.cover
+          ? `<img src="${esc(g.cover)}" alt="" onerror="this.parentElement.classList.add('empty');this.remove()">`
+          : '<svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges"><rect x="1" y="0" width="6" height="1"/><rect x="0" y="1" width="1" height="6"/><rect x="7" y="1" width="1" height="6"/><rect x="1" y="7" width="6" height="1"/></svg>'
+        }
+      </div>
+      <div class="game-item-info">
+        <div class="game-item-name">${esc(g.name)}</div>
+        <div class="game-item-tags">
+          ${(g.platforms||[]).map(p => `<span class="tag ${esc(p)}">${esc(p.toUpperCase())}</span>`).join('')}
+        </div>
+        <div class="game-item-meta">
+          <span>📦 ${(g.regions||[]).length} ريجين</span>
+          ${g.added ? `<span>📅 ${esc(g.added)}</span>` : ''}
+        </div>
+      </div>
+      <div class="game-item-actions">
+        <button class="edit" data-action="edit" data-id="${esc(g.id)}">
+          <svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges"><rect x="5" y="0" width="2" height="1"/><rect x="4" y="1" width="2" height="1"/><rect x="3" y="2" width="2" height="1"/><rect x="2" y="3" width="2" height="1"/><rect x="1" y="4" width="2" height="1"/><rect x="0" y="5" width="2" height="1"/><rect x="1" y="6" width="2" height="1"/></svg>
+          تعديل
+        </button>
+        <button class="del" data-action="delete" data-id="${esc(g.id)}">
+          <svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges"><rect x="1" y="1" width="6" height="1"/><rect x="2" y="0" width="4" height="1"/><rect x="2" y="2" width="4" height="5"/><rect x="1" y="7" width="6" height="1"/></svg>
+          حذف
+        </button>
+      </div>
+    </div>
+  `).join('')}</div>`;
+
+  // Bind click handlers
+  container.querySelectorAll('.game-item').forEach(item => {
+    item.addEventListener('click', (e) => {
+      // Ignore if clicked on action buttons
+      if (e.target.closest('[data-action]')) return;
+      openDetail(item.dataset.id);
+    });
+  });
+  container.querySelectorAll('[data-action="edit"]').forEach(b => {
+    b.addEventListener('click', (e) => { e.stopPropagation(); startEdit(b.dataset.id); });
+  });
+  container.querySelectorAll('[data-action="delete"]').forEach(b => {
+    b.addEventListener('click', (e) => { e.stopPropagation(); openDeleteConfirm(b.dataset.id); });
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+//  Detail modal
+// ═══════════════════════════════════════════════════════
+function openDetail(id){
+  const g = state.games.find(x => x.id === id);
+  if (!g) return;
+  state.detailGameId = id;
+
+  $('detailName').textContent = g.name || '(بدون اسم)';
+
+  const coverEl = $('detailCover');
+  if (g.cover){
+    coverEl.innerHTML = `<img src="${esc(g.cover)}" alt="" onerror="this.style.display='none'">`;
+  } else {
+    coverEl.innerHTML = '';
+  }
+
+  $('detailPlatforms').innerHTML = (g.platforms||[])
+    .map(p => `<span class="tag ${esc(p)}">${esc(p.toUpperCase())}</span>`).join('') || '<span style="color:var(--text-3);font-size:13px">—</span>';
+
+  const totalRegions = (g.regions||[]).length;
+  $('detailMeta').innerHTML = `
+    <div>📦 <span>${totalRegions}</span> ريجين</div>
+    ${g.added ? `<div>📅 أُضيفت: <span>${esc(g.added)}</span></div>` : ''}
+    <div>🆔 <span>${esc(g.id)}</span></div>
+  `;
+
+  const regionsBox = $('detailRegions');
+  if (!totalRegions){
+    regionsBox.innerHTML = '<div style="color:var(--text-3);padding:12px;text-align:center;font-size:14px">لا توجد ريجينات</div>';
+  } else {
+    regionsBox.innerHTML = g.regions.map((r, i) => {
+      const links = [];
+      if (r.url) links.push(`<a href="${esc(r.url)}" target="_blank" rel="noopener" class="base">▶ اللعبة</a>`);
+      if (r.update) links.push(`<a href="${esc(r.update)}" target="_blank" rel="noopener" class="upd">↻ تحديث</a>`);
+      if (r.dlc) links.push(`<a href="${esc(r.dlc)}" target="_blank" rel="noopener" class="dlc">✦ DLC</a>`);
+      if (r.arabic) links.push(`<a href="${esc(r.arabic)}" target="_blank" rel="noopener" class="arb">◆ تعريب</a>`);
+      return `<div class="detail-region">
+        <div class="detail-region-head">
+          <span class="detail-region-name">${esc(r.region || ('ريجين ' + (i+1)))}</span>
+          ${r.region_code ? `<span class="detail-region-code">${esc(r.region_code)}</span>` : ''}
+        </div>
+        <div class="detail-links">${links.join('') || '<span style="color:var(--text-3);font-size:12px">لا توجد روابط</span>'}</div>
+      </div>`;
+    }).join('');
+  }
+
+  $('detailModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeDetail(){
+  $('detailModal').classList.remove('open');
+  document.body.style.overflow = '';
+  state.detailGameId = null;
+}
+
+// ═══════════════════════════════════════════════════════
+//  Delete confirmation modal
+// ═══════════════════════════════════════════════════════
+function openDeleteConfirm(id){
+  const g = state.games.find(x => x.id === id);
+  if (!g) return;
+  state.pendingDeleteId = id;
+  $('deleteGameName').textContent = '«' + (g.name || '') + '»';
+  $('deleteModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeDeleteConfirm(){
+  $('deleteModal').classList.remove('open');
+  document.body.style.overflow = '';
+  state.pendingDeleteId = null;
+}
+async function confirmDelete(){
+  const id = state.pendingDeleteId;
+  if (!id) return;
+  const game = state.games.find(x => x.id === id);
+  if (!game) { closeDeleteConfirm(); return; }
+
+  const btn = $('confirmDeleteBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> جاري الحذف...';
+
+  // Close detail modal if it's open for the same game
+  if (state.detailGameId === id) closeDetail();
+  closeDeleteConfirm();
+
+  const backup = [...state.games];
+  state.games = state.games.filter(x => x.id !== id);
+  renderGames();
+
+  const ok = await saveToGithub('Delete game: ' + game.name);
+  if (!ok){
+    // Rollback
+    state.games = backup;
+    renderGames();
+  } else {
+    toast('تم حذف «' + game.name + '» ✓', 'success');
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = 'نعم، احذف نهائياً';
+}
+
+// ═══════════════════════════════════════════════════════
+//  Platforms
+// ═══════════════════════════════════════════════════════
+const PLATFORMS = [
+  { code:'ps5', label:'PS5' }, { code:'ps4', label:'PS4' }, { code:'ps3', label:'PS3' },
+  { code:'xsx', label:'Xbox Series' }, { code:'xone', label:'Xbox One' },
+  { code:'pc', label:'PC' }, { code:'switch', label:'Switch' },
+  { code:'ios', label:'iOS' }, { code:'android', label:'Android' }
+];
+function renderPlatformsGrid(){
+  const grid = $('platformsGrid');
+  grid.innerHTML = PLATFORMS.map(p => `
+    <label class="platform-check ${p.code}">
+      <input type="checkbox" value="${p.code}">
+      <span class="check-box"></span>
+      <span>${p.label}</span>
+    </label>
+  `).join('');
+  grid.querySelectorAll('input[type=checkbox]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      cb.closest('.platform-check').classList.toggle('on', cb.checked);
+    });
+  });
+}
+function getSelectedPlatforms(){
+  return Array.from($('platformsGrid').querySelectorAll('input:checked')).map(cb => cb.value);
+}
+function setSelectedPlatforms(plats){
+  $('platformsGrid').querySelectorAll('input').forEach(cb => {
+    cb.checked = plats.includes(cb.value);
+    cb.closest('.platform-check').classList.toggle('on', cb.checked);
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+//  Region blocks
+// ═══════════════════════════════════════════════════════
+function regionBlockHTML(region = {}, idx = 0){
+  return `
+    <div class="region-block">
+      <div class="region-header">
+        <span class="region-num">الريجين <b>${idx+1}</b></span>
+        <button type="button" class="remove-region" title="حذف">×</button>
+      </div>
+      <div class="field-row-2">
+        <div class="field-group">
+          <label>اسم الريجين</label>
+          <input type="text" data-field="region" value="${esc(region.region||'')}" placeholder="اوربي / امريكي / ياباني...">
+        </div>
+        <div class="field-group">
+          <label>كود الريجين</label>
+          <input type="text" data-field="region_code" value="${esc(region.region_code||'')}" placeholder="CUSA-XXXXX">
+        </div>
+      </div>
+      <div class="field-group">
+        <label>رابط التحميل <span class="req">*</span></label>
+        <input type="text" data-field="url" value="${esc(region.url||'')}" placeholder="https://...">
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label>تحديث</label>
+          <input type="text" data-field="update" value="${esc(region.update||'')}" placeholder="اختياري">
+        </div>
+        <div class="field-group">
+          <label>DLC</label>
+          <input type="text" data-field="dlc" value="${esc(region.dlc||'')}" placeholder="اختياري">
+        </div>
+        <div class="field-group">
+          <label>تعريب</label>
+          <input type="text" data-field="arabic" value="${esc(region.arabic||'')}" placeholder="اختياري">
+        </div>
+      </div>
+    </div>
+  `;
+}
+function addRegionBlock(region = {}){
+  const container = $('regionsContainer');
+  const idx = container.children.length;
+  const wrap = document.createElement('div');
+  wrap.innerHTML = regionBlockHTML(region, idx);
+  const block = wrap.firstElementChild;
+  block.querySelector('.remove-region').addEventListener('click', () => {
+    block.remove();
+    renumberRegions();
+  });
+  container.appendChild(block);
+  renumberRegions();
+}
+function renumberRegions(){
+  $('regionsContainer').querySelectorAll('.region-block').forEach((b, i) => {
+    b.querySelector('.region-num b').textContent = i + 1;
+  });
+}
+function collectRegions(){
+  const blocks = $('regionsContainer').querySelectorAll('.region-block');
+  const out = [];
+  blocks.forEach(b => {
+    const get = f => b.querySelector(`[data-field="${f}"]`).value.trim();
+    const r = {
+      region: get('region'),
+      region_code: get('region_code'),
+      url: get('url'),
+      update: get('update') || null,
+      dlc: get('dlc') || null,
+      arabic: get('arabic') || null
+    };
+    if (r.url || r.region || r.region_code) out.push(r);
+  });
+  return out;
+}
+function clearRegions(){
+  $('regionsContainer').innerHTML = '';
+  addRegionBlock();
+}
+
+// ═══════════════════════════════════════════════════════
+//  Cover preview
+// ═══════════════════════════════════════════════════════
+$('gameCover').addEventListener('input', e => {
+  const url = e.target.value.trim();
+  const preview = $('coverPreview');
+  if (!url){
+    preview.innerHTML = '<div class="empty">لا يوجد غلاف</div>';
+    return;
+  }
+  preview.innerHTML = `<img src="${esc(url)}" alt="" onerror="this.parentElement.innerHTML='<div class=\\'empty\\'>رابط غير صالح</div>'">`;
+});
+
+// ═══════════════════════════════════════════════════════
+//  Add / Edit form
+// ═══════════════════════════════════════════════════════
+function resetForm(){
+  state.editingId = null;
+  $('editingId').value = '';
+  $('gameName').value = '';
+  $('gameCover').value = '';
+  $('coverPreview').innerHTML = '<div class="empty">لا يوجد غلاف</div>';
+  setSelectedPlatforms([]);
+  clearRegions();
+  $('formTitleText').textContent = 'إضافة لعبة جديدة';
+  $('saveBtnText').textContent = 'حفظ ورفع إلى GitHub';
+  $('cancelEditBtn').style.display = 'none';
+}
+
+function startEdit(id){
+  const game = state.games.find(g => g.id === id);
+  if (!game){ toast('اللعبة غير موجودة', 'error'); return; }
+
+  if (state.editingId && state.editingId !== id){
+    if (!confirm('لديك تعديلات غير محفوظة على لعبة أخرى. هل تريد المتابعة وفقدانها؟')) return;
+  }
+
+  state.editingId = id;
+  $('editingId').value = id;
+  $('gameName').value = game.name || '';
+  $('gameCover').value = game.cover || '';
+  $('gameCover').dispatchEvent(new Event('input'));
+  setSelectedPlatforms(game.platforms || []);
+  $('regionsContainer').innerHTML = '';
+  (game.regions || []).forEach(r => addRegionBlock(r));
+  if (!(game.regions || []).length) addRegionBlock();
+  $('formTitleText').textContent = 'تعديل: ' + (game.name || '');
+  $('saveBtnText').textContent = 'حفظ التعديلات ورفعها';
+  $('cancelEditBtn').style.display = 'inline-flex';
+
+  // Close any modals
+  closeDetail();
+  closeDeleteConfirm();
+
+  // Switch to add tab
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'add'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-add'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function saveGame(){
+  const name = $('gameName').value.trim();
+  const cover = $('gameCover').value.trim();
+  if (!name){ toast('اسم اللعبة مطلوب', 'error'); return; }
+  if (!cover){ toast('رابط الغلاف مطلوب', 'error'); return; }
+  if (!settings.repo || !settings.token){
+    toast('اذهب إلى الإعدادات واضبط بيانات GitHub أولاً', 'error', 4000);
+    document.querySelector('[data-tab="settings"]').click();
+    return;
+  }
+
+  const platforms = getSelectedPlatforms();
+  const regions = collectRegions();
+  if (!regions.length){ toast('أضف ريجين واحد على الأقل', 'error'); return; }
+  const hasUrl = regions.some(r => r.url);
+  if (!hasUrl){ toast('أضف رابط تحميل واحد على الأقل', 'error'); return; }
+
+  const saveBtn = $('saveGameBtn');
+  saveBtn.disabled = true;
+  const originalHTML = saveBtn.innerHTML;
+  saveBtn.innerHTML = '<span class="spinner"></span> جاري الحفظ...';
+
+  try {
+    const isEdit = !!state.editingId;
+    const backup = isEdit
+      ? JSON.parse(JSON.stringify(state.games))
+      : null;
+
+    if (isEdit){
+      const idx = state.games.findIndex(g => g.id === state.editingId);
+      if (idx < 0){ toast('لم يتم العثور على اللعبة', 'error'); return; }
+      state.games[idx] = { ...state.games[idx], name, cover, platforms, regions };
+    } else {
+      const now = new Date();
+      const added = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' +
+                    String(now.getDate()).padStart(2,'0') + ' ' +
+                    String(now.getHours()).padStart(2,'0') + ':' +
+                    String(now.getMinutes()).padStart(2,'0');
+      const id = Math.random().toString(36).slice(2, 14);
+      state.games.unshift({ id, name, cover, platforms, regions, added });
+    }
+
+    renderGames();
+    const ok = await saveToGithub((isEdit ? 'Edit game: ' : 'Add game: ') + name);
+
+    if (ok){
+      toast((isEdit ? 'تم التعديل' : 'تمت الإضافة') + ' ✓', 'success');
+      resetForm();
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'games'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-games'));
+    } else {
+      // Rollback
+      if (isEdit){
+        state.games = backup;
+      } else {
+        state.games.shift();
+      }
+      renderGames();
+    }
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.innerHTML = originalHTML;
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  Tabs
+// ═══════════════════════════════════════════════════════
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    $('panel-' + tab.dataset.tab).classList.add('active');
+    if (tab.dataset.tab === 'games' && settings.repo && settings.token){
+      // Only reload if not loaded yet or error
+      if (state.loadError || !state.sha){
+        loadGames(false);
+      }
+    }
+  });
+});
+
+// ═══════════════════════════════════════════════════════
+//  Bindings
+// ═══════════════════════════════════════════════════════
+$('addRegionBtn').addEventListener('click', () => addRegionBlock());
+$('saveGameBtn').addEventListener('click', saveGame);
+$('cancelEditBtn').addEventListener('click', () => {
+  resetForm();
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'games'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-games'));
+});
+$('refreshBtn').addEventListener('click', () => loadGames(true));
+$('syncBtn').addEventListener('click', () => loadGames(true));
+$('searchGames').addEventListener('input', () => renderGames());
+$('sortGames').addEventListener('change', () => renderGames());
+
+// Detail modal
+$('closeDetailBtn').addEventListener('click', closeDetail);
+$('detailEditBtn').addEventListener('click', () => {
+  if (state.detailGameId) startEdit(state.detailGameId);
+});
+$('detailDeleteBtn').addEventListener('click', () => {
+  if (state.detailGameId){
+    const id = state.detailGameId;
+    closeDetail();
+    openDeleteConfirm(id);
+  }
+});
+$('detailModal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeDetail();
+});
+
+// Delete modal
+$('cancelDeleteBtn').addEventListener('click', closeDeleteConfirm);
+$('confirmDeleteBtn').addEventListener('click', confirmDelete);
+$('deleteModal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeDeleteConfirm();
+});
+
+// Settings
+$('saveSettingsBtn').addEventListener('click', async () => {
+  const prevRepo = settings.repo;
+  settings.user = $('ghUser').value.trim();
+  settings.repo = $('ghRepo').value.trim();
+  settings.token = $('ghToken').value.trim();
+  settings.branch = $('ghBranch').value.trim() || 'main';
+  settings.path = $('ghPath').value.trim() || 'games.json';
+
+  if (!settings.user || !settings.repo || !settings.token){
+    toast('أكمل اسم المستخدم والمستودع والتوكن', 'error');
+    return;
+  }
+  saveSettingsToStorage();
+
+  // If repo changed, clear old state
+  if (prevRepo && prevRepo !== settings.repo){
+    state.games = [];
+    state.sha = null;
+  }
+
+  toast('تم حفظ الإعدادات ✓', 'success');
+  const ok = await testConnection(true);
+  if (ok){
+    await loadGames(false);
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'games'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-games'));
+  }
+});
+
+$('testConnectionBtn').addEventListener('click', async () => {
+  const prev = { ...settings };
+  settings.user = $('ghUser').value.trim() || prev.user;
+  settings.repo = $('ghRepo').value.trim() || prev.repo;
+  settings.token = $('ghToken').value.trim() || prev.token;
+  settings.branch = $('ghBranch').value.trim() || 'main';
+  settings.path = $('ghPath').value.trim() || 'games.json';
+  await testConnection();
+});
+
+$('clearSettingsBtn').addEventListener('click', () => {
+  if (!confirm('مسح بيانات GitHub المحفوظة من هذا المتصفح؟')) return;
+  clearSettings();
+  toast('تم المسح', 'info');
+});
+
+$('toggleToken').addEventListener('click', () => {
+  const inp = $('ghToken');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  $('toggleToken').textContent = inp.type === 'password' ? '👁' : '🙈';
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    closeDetail();
+    closeDeleteConfirm();
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key === 's'){
+    const activePanel = document.querySelector('.panel.active').id;
+    if (activePanel === 'panel-add'){
+      e.preventDefault();
+      saveGame();
+    }
+  }
+});
+
+// ═══════════════════════════════════════════════════════
+//  INIT — Auto-detect games on load
+// ═══════════════════════════════════════════════════════
+(async function init(){
+  renderPlatformsGrid();
+  loadSettings();
+  clearRegions();
+
+  if (settings.repo && settings.token && settings.user){
+    const ok = await testConnection(true);
+    if (ok){
+      await loadGames(false);
+    } else {
+      renderGames();
+    }
+  } else {
+    setStatus('warn', 'أكمل الإعدادات');
+    renderGames();
+  }
+})();
+</script>
+</body>
+</html>

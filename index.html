@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BekEs — مكتبة الألعاب الاحترافية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Handjet:wght@300;400;500;600;700;800&family=Press+Start+2P&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#08080f;--bg-2:#04040a;
+  --surface:#12121f;--surface-2:#1a1a2e;--surface-3:#252545;
+  --border:#2a2a4a;--border-2:#3f3f6a;
+  --gold:#ffcc00;--gold-2:#ffe066;--gold-3:#cc9900;
+  --cyan:#00f0ff;--magenta:#ff2e9a;--green:#00ff88;
+  --violet:#b76aff;--red:#ff4455;--amber:#ffaa00;
+  --text:#e8e8f8;--text-2:#a0a0cc;--text-3:#5a5a8a;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Handjet','Tajawal',system-ui,sans-serif;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%,rgba(255,204,0,.08),transparent 60%),
+    linear-gradient(rgba(0,240,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,240,255,.025) 1px,transparent 1px),
+    var(--bg);
+  background-size:auto,24px 24px,24px 24px,auto;
+  color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.5;
+  font-weight:500;letter-spacing:.5px;
+  -webkit-font-smoothing:none;image-rendering:pixelated;
+}
+/* CRT scanlines */
+body::before{
+  content:'';position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);
+  pointer-events:none;z-index:9998;
+}
+/* Vignette */
+body::after{
+  content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);
+  pointer-events:none;z-index:9997;
+}
+/* Moving scan beam */
+.scan-beam{
+  position:fixed;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,204,0,.35),transparent);
+  z-index:9996;pointer-events:none;
+  animation:scanMove 9s linear infinite;
+}
+@keyframes scanMove{0%{transform:translateY(0)}100%{transform:translateY(100vh)}}
+
+::-webkit-scrollbar{width:14px;height:14px}
+::-webkit-scrollbar-track{background:var(--bg-2);border:2px solid var(--border)}
+::-webkit-scrollbar-thumb{background:var(--gold-3);border:2px solid #000}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+
+/* ═══ HEADER ═══ */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(8,8,15,.92);backdrop-filter:blur(6px);
+  border-bottom:3px solid var(--gold-3);
+  box-shadow:0 4px 0 #000,0 8px 0 rgba(255,204,0,.08);
+  padding:14px 28px;display:flex;align-items:center;gap:22px;
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex-shrink:0}
+.logo-mark{
+  width:46px;height:46px;background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:4px 4px 0 #000,inset 0 0 0 3px #000;
+  position:relative;
+}
+.logo-mark svg{width:28px;height:28px;display:block;image-rendering:pixelated}
+.brand:hover .logo-mark{animation:bob .6s steps(2) infinite}
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.logo-text{
+  font-family:'Press Start 2P',monospace;font-weight:400;font-size:17px;
+  color:var(--gold);letter-spacing:2px;
+  text-shadow:2px 2px 0 #000,3px 3px 0 var(--gold-3);
+}
+.brand-copy{
+  font-family:'Handjet',monospace;font-size:12px;color:var(--text-3);
+  letter-spacing:2px;margin-top:6px;font-weight:500;
+}
+.search-box{flex:1;max-width:420px;margin:0 auto;position:relative}
+.search-box input{
+  width:100%;padding:10px 44px 10px 14px;background:var(--surface);
+  border:3px solid var(--border);border-radius:0;color:var(--text);
+  font-family:'Handjet',monospace;font-size:17px;font-weight:500;letter-spacing:1px;
+  box-shadow:4px 4px 0 #000;transition:none;
+}
+.search-box input:focus{
+  outline:none;border-color:var(--gold);background:var(--surface-2);
+  box-shadow:4px 4px 0 #000,inset 0 0 0 2px rgba(255,204,0,.2);
+}
+.search-box input::placeholder{color:var(--text-3)}
+.search-box svg{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  width:20px;height:20px;color:var(--gold);image-rendering:pixelated;
+}
+.stat-pill{
+  padding:9px 14px;background:var(--surface);border:3px solid var(--gold-3);
+  color:var(--text-2);font-size:16px;font-weight:600;letter-spacing:1px;
+  box-shadow:4px 4px 0 #000;white-space:nowrap;flex-shrink:0;
+}
+.stat-pill b{color:var(--gold);font-weight:700}
+
+/* ═══ HERO ═══ */
+.hero{
+  text-align:center;padding:80px 24px 60px;max-width:900px;margin:0 auto;
+  position:relative;
+}
+.hero-eyebrow{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  color:var(--cyan);font-size:15px;letter-spacing:5px;font-weight:600;
+  margin-bottom:26px;text-shadow:2px 2px 0 #000;
+}
+.eyebrow-line{
+  width:64px;height:6px;
+  background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 12px);
+}
+.hero h1{
+  font-family:'Handjet',monospace;font-size:clamp(44px,7.5vw,84px);
+  font-weight:700;line-height:1.05;margin-bottom:22px;color:var(--text);
+  letter-spacing:1px;
+  text-shadow:4px 4px 0 #000,8px 8px 0 rgba(255,204,0,.12);
+  animation:flicker 5s steps(20) infinite;
+}
+.pixel-accent{
+  color:var(--gold);display:inline-block;position:relative;
+  text-shadow:
+    3px 3px 0 #000,
+    3px 3px 0 var(--gold-3),
+    -2px 0 0 var(--magenta),
+    2px 0 0 var(--cyan);
+  animation:glitch 3.5s steps(10) infinite;
+}
+.hero p{
+  color:var(--text-2);font-size:clamp(17px,2vw,21px);
+  max-width:620px;margin:0 auto;line-height:1.7;font-weight:400;letter-spacing:.5px;
+}
+.cursor{color:var(--gold);margin-right:4px;animation:blink 1s steps(2) infinite}
+
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes flicker{0%,100%{opacity:1}50%{opacity:.97}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes glitch{
+  0%,90%,100%{transform:translate(0,0)}
+  92%{transform:translate(-2px,1px)}
+  94%{transform:translate(2px,-1px)}
+  96%{transform:translate(-1px,2px)}
+}
+
+/* ═══ GRID ═══ */
+main{padding:0 32px 80px;max-width:1600px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
+
+.card{
+  background:var(--surface);border:3px solid var(--border);border-radius:0;
+  overflow:hidden;cursor:pointer;position:relative;
+  box-shadow:6px 6px 0 #000;
+  transition:transform .1s steps(2),border-color .1s steps(2),box-shadow .1s steps(2);
+  animation:fadeUp .4s steps(4) backwards;
+}
+.card:hover{
+  transform:translate(-3px,-3px);border-color:var(--gold);
+  box-shadow:9px 9px 0 #000,0 0 0 2px var(--gold-3),0 0 32px rgba(255,204,0,.25);
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.card-cover-wrap{
+  position:relative;overflow:hidden;aspect-ratio:3/4;
+  background:linear-gradient(135deg,#1a1a2e,#0a0a14);
+}
+.card-cover-wrap::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);
+  pointer-events:none;z-index:1;
+}
+.card-cover{
+  width:100%;height:100%;object-fit:cover;display:block;
+  image-rendering:pixelated;transition:transform .2s steps(2);
+}
+.card:hover .card-cover{transform:scale(1.05)}
+
+.card-platforms{
+  position:absolute;top:6px;right:6px;display:flex;gap:3px;flex-wrap:wrap;
+  justify-content:flex-end;max-width:70%;z-index:2;
+}
+.p-badge{
+  font-family:'Press Start 2P',monospace;font-size:7px;font-weight:400;
+  padding:4px 5px;border:2px solid;letter-spacing:.5px;line-height:1.2;
+  background:#000;
+}
+.p-ps5,.p-ps4,.p-ps3{color:#7bc4ff;border-color:#0070d1}
+.p-xsx,.p-xone{color:#7af07a;border-color:#107c10}
+.p-pc{color:#d0d0dd;border-color:#8c8ca0}
+.p-switch{color:#ff6b74;border-color:#e60012}
+.p-ios{color:#e0e0e8;border-color:#b4b4be}
+.p-android{color:#bce259;border-color:#a4c639}
+
+.card-features{
+  position:absolute;top:6px;left:6px;display:flex;gap:3px;flex-wrap:wrap;
+  max-width:58%;z-index:2;
+}
+.f-pill{
+  font-family:'Handjet',monospace;font-size:12px;font-weight:700;
+  padding:2px 6px;border:2px solid;background:#000;letter-spacing:1px;line-height:1.3;
+}
+.f-pill.regions{color:var(--gold);border-color:var(--gold-3)}
+.f-pill.update{color:var(--green);border-color:#006633}
+.f-pill.dlc{color:var(--violet);border-color:#6a3aaa}
+.f-pill.arabic{color:var(--amber);border-color:#aa7700}
+
+.card-overlay{
+  position:absolute;inset:0;background:rgba(8,8,15,.85);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .1s steps(2);z-index:3;
+}
+.card:hover .card-overlay{opacity:1}
+.view-pill{
+  padding:9px 18px;border:3px solid var(--gold);color:var(--gold);
+  font-size:16px;font-weight:700;letter-spacing:2px;background:#000;
+  box-shadow:4px 4px 0 rgba(255,204,0,.3);
+  animation:bob .8s steps(2) infinite;
+}
+.card-body{
+  padding:12px 12px 14px;border-top:3px solid var(--border);
+  background:var(--surface-2);
+}
+.card-title{
+  font-family:'Handjet',monospace;font-weight:600;font-size:18px;line-height:1.3;
+  color:var(--text);overflow:hidden;text-overflow:ellipsis;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  letter-spacing:.5px;
+}
+
+/* ═══ STATES ═══ */
+.state{text-align:center;padding:80px 20px;color:var(--text-2)}
+.state-title{
+  font-family:'Handjet',monospace;font-size:28px;color:var(--gold);
+  margin-bottom:10px;font-weight:700;letter-spacing:2px;text-shadow:2px 2px 0 #000;
+}
+.spinner{
+  width:46px;height:46px;margin:0 auto 20px;
+  border:4px solid var(--border);border-top-color:var(--gold);
+  animation:spin .8s steps(8) infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ═══ MODAL ═══ */
+.modal-overlay{
+  position:fixed;inset:0;z-index:200;background:rgba(4,4,10,.9);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity .15s steps(3);
+}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal{
+  background:var(--surface);border:3px solid var(--gold);border-radius:0;
+  width:100%;max-width:520px;max-height:90vh;overflow-y:auto;position:relative;
+  transform:scale(.92) translateY(10px);
+  transition:transform .2s steps(4);
+  box-shadow:10px 10px 0 #000,0 0 0 3px var(--gold-3),0 0 60px rgba(255,204,0,.2);
+}
+.modal-overlay.open .modal{transform:scale(1) translateY(0)}
+.modal-close{
+  position:absolute;top:8px;left:8px;width:38px;height:38px;
+  background:var(--surface-3);border:3px solid var(--gold-3);border-radius:0;
+  color:var(--gold);font-size:20px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;z-index:10;
+  font-family:'Press Start 2P',monospace;line-height:1;
+  box-shadow:3px 3px 0 #000;transition:none;
+}
+.modal-close:hover{
+  background:var(--red);color:#fff;border-color:var(--red);
+  transform:translate(-2px,-2px);box-shadow:5px 5px 0 #000;
+}
+.modal-cover-wrap{
+  background:radial-gradient(ellipse at center,#1a1a2e 0%,#0a0a14 100%);
+  padding:26px 24px;display:flex;align-items:center;justify-content:center;
+  min-height:240px;border-bottom:3px solid var(--border);position:relative;
+}
+.modal-cover-wrap::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px);
+  pointer-events:none;
+}
+.modal-cover{
+  max-width:100%;max-height:44vh;object-fit:contain;image-rendering:pixelated;
+  box-shadow:6px 6px 0 #000,0 0 0 3px var(--gold-3);display:block;
+  position:relative;z-index:1;
+}
+.modal-body{padding:20px 22px 24px}
+.modal-title{
+  font-family:'Handjet',monospace;font-size:30px;font-weight:700;
+  margin-bottom:14px;line-height:1.15;text-align:center;color:var(--gold);
+  text-shadow:3px 3px 0 #000;letter-spacing:1px;
+}
+.modal-platforms{
+  display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
+  margin-bottom:16px;padding-bottom:14px;border-bottom:2px solid var(--border);
+}
+.modal-platforms:empty{display:none;border:none;margin:0;padding:0}
+
+/* Region tabs */
+.region-tabs{
+  display:flex;gap:6px;flex-wrap:wrap;justify-content:center;
+  margin-bottom:14px;padding-bottom:14px;border-bottom:2px solid var(--border);
+}
+.region-tab{
+  padding:8px 14px;background:var(--surface-2);border:2px solid var(--border-2);
+  border-radius:0;color:var(--text-2);font-family:'Handjet',monospace;
+  font-size:16px;cursor:pointer;font-weight:600;display:flex;flex-direction:column;
+  align-items:center;gap:2px;line-height:1.2;box-shadow:3px 3px 0 #000;
+  letter-spacing:.5px;transition:none;
+}
+.region-tab small{font-size:11px;opacity:.75;font-weight:400;letter-spacing:1px}
+.region-tab:hover{background:var(--surface-3);color:var(--text);border-color:var(--gold-3)}
+.region-tab.active{
+  background:var(--gold);border-color:var(--gold-2);color:#000;
+  box-shadow:3px 3px 0 #000,0 0 0 2px var(--gold-3);
+}
+.region-tab.active small{opacity:.85}
+
+.region-label{
+  text-align:center;padding:10px 14px;margin-bottom:14px;background:var(--surface-2);
+  border:2px solid var(--gold-3);color:var(--gold);font-weight:600;font-size:17px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:3px 3px 0 #000;letter-spacing:1px;
+}
+.region-label span{
+  font-size:11px;padding:2px 8px;background:var(--gold);color:#000;
+  letter-spacing:1px;font-weight:700;
+}
+.region-label:empty{display:none}
+
+/* Downloads */
+.modal-downloads{display:flex;flex-direction:column;gap:8px}
+.download-btn{
+  display:flex;align-items:center;gap:14px;padding:12px 16px;
+  background:var(--surface-2);border:3px solid var(--border-2);border-radius:0;
+  color:var(--text);text-decoration:none;transition:none;position:relative;
+  box-shadow:3px 3px 0 #000;font-family:'Handjet',monospace;letter-spacing:.5px;
+}
+.download-btn:hover{
+  background:var(--surface-3);transform:translate(-2px,-2px);
+  box-shadow:5px 5px 0 #000;
+}
+.dl-icon{
+  font-size:12px;width:24px;text-align:center;flex-shrink:0;font-weight:700;
+  font-family:'Press Start 2P',monospace;
+}
+.dl-label{flex:1;font-weight:500;font-size:17px}
+.dl-arrow{font-size:16px;opacity:.7;font-weight:700}
+.download-btn:hover .dl-arrow{opacity:1}
+.download-btn.primary{color:var(--gold);border-color:var(--gold-3);background:rgba(255,204,0,.06)}
+.download-btn.primary:hover{background:rgba(255,204,0,.14)}
+.download-btn.update{color:var(--green);border-color:#006633;background:rgba(0,255,136,.04)}
+.download-btn.update:hover{background:rgba(0,255,136,.12)}
+.download-btn.dlc{color:var(--violet);border-color:#6a3aaa;background:rgba(183,106,255,.04)}
+.download-btn.dlc:hover{background:rgba(183,106,255,.12)}
+.download-btn.arabic{color:var(--amber);border-color:#aa7700;background:rgba(255,170,0,.04)}
+.download-btn.arabic:hover{background:rgba(255,170,0,.12)}
+
+/* ═══ FOOTER ═══ */
+footer{
+  border-top:3px solid var(--gold-3);padding:36px 20px 32px;text-align:center;
+  background:var(--bg-2);box-shadow:0 -4px 0 #000,0 -8px 0 rgba(255,204,0,.06);
+}
+.socials{display:flex;justify-content:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.social-btn{
+  width:46px;height:46px;background:var(--surface);border:3px solid var(--border-2);
+  border-radius:0;display:flex;align-items:center;justify-content:center;
+  color:var(--text-2);text-decoration:none;transition:none;
+  box-shadow:4px 4px 0 #000;
+}
+.social-btn:hover{
+  color:var(--gold);border-color:var(--gold);background:var(--surface-2);
+  transform:translate(-2px,-2px);
+  box-shadow:6px 6px 0 #000,0 0 20px rgba(255,204,0,.3);
+}
+.social-btn svg{width:24px;height:24px;image-rendering:pixelated;shape-rendering:crispEdges}
+.footer-brand{
+  font-family:'Press Start 2P',monospace;font-size:16px;color:var(--gold);
+  letter-spacing:3px;margin-bottom:8px;text-shadow:2px 2px 0 #000;
+}
+.footer-copy{font-size:14px;color:var(--text-3);letter-spacing:1px}
+
+@media(max-width:768px){
+  header{padding:10px 14px;flex-wrap:wrap;gap:10px}
+  .search-box{order:3;width:100%;max-width:none;flex-basis:100%;margin:0}
+  .hero{padding:52px 18px 40px}
+  main{padding:0 14px 56px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+  .card-title{font-size:15px}
+  .card-body{padding:8px 10px 10px}
+  .modal-body{padding:16px 16px 20px}
+  .modal-cover-wrap{padding:16px;min-height:180px}
+  .modal-cover{max-height:38vh}
+  .logo-text{font-size:13px;letter-spacing:1.5px}
+  .brand-copy{font-size:10px}
+  .logo-mark{width:38px;height:38px}
+  .logo-mark svg{width:24px;height:24px}
+  .stat-pill{font-size:13px;padding:6px 10px;border-width:2px}
+  .p-badge{font-size:6px;padding:3px 4px}
+  .f-pill{font-size:10px;padding:2px 5px}
+  .social-btn{width:42px;height:42px}
+  .social-btn svg{width:20px;height:20px}
+  .region-tab{font-size:14px;padding:6px 10px}
+  .region-tab small{font-size:10px}
+  .modal-title{font-size:24px}
+  .hero h1{font-size:40px}
+  .hero-eyebrow{font-size:12px;letter-spacing:3px;gap:10px}
+  .eyebrow-line{width:40px}
+}
+</style>
+</head>
+<body>
+
+<div class="scan-beam"></div>
+
+<header>
+  <a href="#" class="brand">
+    <div class="logo-mark">
+      <svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+        <g fill="#08080f">
+          <rect x="1" y="0" width="5" height="1"/>
+          <rect x="1" y="0" width="1" height="7"/>
+          <rect x="5" y="0" width="1" height="3"/>
+          <rect x="5" y="4" width="1" height="3"/>
+          <rect x="1" y="3" width="4" height="1"/>
+          <rect x="1" y="6" width="5" height="1"/>
+        </g>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <div class="logo-text">BekEs</div>
+      <div class="brand-copy">بيكاس | B6_7E</div>
+    </div>
+  </a>
+  <div class="search-box">
+    <svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="1" y="0" width="3" height="1"/>
+      <rect x="0" y="1" width="1" height="3"/>
+      <rect x="4" y="1" width="1" height="3"/>
+      <rect x="1" y="4" width="3" height="1"/>
+      <rect x="4" y="4" width="1" height="1"/>
+      <rect x="5" y="5" width="1" height="1"/>
+      <rect x="6" y="6" width="1" height="1"/>
+    </svg>
+    <input type="text" id="search" placeholder="ابحث عن لعبة...">
+  </div>
+  <div class="stat-pill"><b id="count">0</b> لعبة</div>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">
+    <span class="eyebrow-line"></span>
+    <span>مكتبة احترافية</span>
+    <span class="eyebrow-line"></span>
+  </div>
+  <h1>مكتبة الألعاب <span class="pixel-accent">الاحترافية</span></h1>
+  <p>حمّل ألعابك المفضلة بكل الريجينات مع التحديثات والإضافات والتعريبات<span class="cursor">█</span></p>
+</section>
+
+<main>
+  <div id="loading" class="state"><div class="spinner"></div><p>جاري التحميل...</p></div>
+  <div class="grid" id="grid" style="display:none"></div>
+</main>
+
+<footer>
+  <div class="socials">
+    <a class="social-btn" href="https://snapchat.com/add/b6_7e" target="_blank" rel="noopener" aria-label="Snapchat">
+      <svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges">
+        <rect x="2" y="0" width="4" height="1"/>
+        <rect x="1" y="1" width="6" height="1"/>
+        <rect x="0" y="2" width="2" height="1"/><rect x="3" y="2" width="2" height="1"/><rect x="6" y="2" width="2" height="1"/>
+        <rect x="0" y="3" width="8" height="1"/>
+        <rect x="0" y="4" width="8" height="1"/>
+        <rect x="0" y="5" width="8" height="1"/>
+        <rect x="1" y="6" width="6" height="1"/>
+        <rect x="1" y="7" width="1" height="1"/><rect x="3" y="7" width="2" height="1"/><rect x="6" y="7" width="1" height="1"/>
+      </svg>
+    </a>
+    <a class="social-btn" href="https://x.com/b6_7e" target="_blank" rel="noopener" aria-label="X">
+      <svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges">
+        <rect x="0" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/>
+        <rect x="1" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/>
+        <rect x="2" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/>
+        <rect x="3" y="3" width="2" height="2"/>
+        <rect x="2" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/>
+        <rect x="1" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/>
+        <rect x="0" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/>
+      </svg>
+    </a>
+    <a class="social-btn" href="https://instagram.com/b6_7e" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges">
+        <rect x="1" y="0" width="6" height="1"/>
+        <rect x="0" y="1" width="1" height="6"/><rect x="7" y="1" width="1" height="6"/>
+        <rect x="2" y="2" width="4" height="1"/>
+        <rect x="2" y="3" width="1" height="2"/><rect x="5" y="3" width="1" height="2"/>
+        <rect x="2" y="5" width="4" height="1"/>
+        <rect x="1" y="7" width="6" height="1"/>
+      </svg>
+    </a>
+    <a class="social-btn" href="https://t.me/b6_7e" target="_blank" rel="noopener" aria-label="Telegram">
+      <svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges">
+        <rect x="7" y="0" width="1" height="1"/>
+        <rect x="6" y="1" width="1" height="1"/>
+        <rect x="5" y="2" width="1" height="1"/>
+        <rect x="0" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/>
+        <rect x="1" y="4" width="3" height="1"/>
+        <rect x="2" y="5" width="1" height="1"/>
+      </svg>
+    </a>
+    <a class="social-btn" href="https://tiktok.com/@b6_7e" target="_blank" rel="noopener" aria-label="TikTok">
+      <svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges">
+        <rect x="3" y="0" width="4" height="1"/>
+        <rect x="3" y="1" width="1" height="6"/>
+        <rect x="5" y="1" width="1" height="2"/>
+        <rect x="1" y="5" width="3" height="3"/>
+      </svg>
+    </a>
+  </div>
+  <div class="footer-brand">BekEs</div>
+  <div class="footer-copy">بيكاس | B6_7E — جميع الحقوق محفوظة ©</div>
+</footer>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="إغلاق">×</button>
+    <div class="modal-cover-wrap">
+      <img class="modal-cover" id="mCover" src="" alt="">
+    </div>
+    <div class="modal-body">
+      <h2 class="modal-title" id="mTitle"></h2>
+      <div class="modal-platforms" id="mPlatforms"></div>
+      <div id="mRegions"></div>
+      <div class="modal-downloads" id="mDownloads"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PLATFORM_LABELS = {
+  ps5:'PS5', ps4:'PS4', ps3:'PS3', xsx:'XBOX', xone:'XBOX',
+  pc:'PC', switch:'SWITCH', ios:'iOS', android:'ANDROID'
+};
+let allGames = [];
+const esc = s => String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function renderPlatforms(plats){
+  if(!plats || !plats.length) return '';
+  return plats.map(p => `<span class="p-badge p-${esc(p)}">${PLATFORM_LABELS[p] || esc(p)}</span>`).join('');
+}
+
+function getRegions(g){
+  if(g.regions && Array.isArray(g.regions) && g.regions.length) return g.regions;
+  if(g.url) return [{
+    region:'', region_code:'', url:g.url, update:g.update, dlc:g.dlc, arabic:g.arabic
+  }];
+  return [];
+}
+
+function renderFeatures(g){
+  let out = '';
+  const regs = getRegions(g);
+  if(regs.length > 1) out += `<span class="f-pill regions">${regs.length} ريجينات</span>`;
+  const hasUpdate = regs.some(r => r.update);
+  const hasDlc = regs.some(r => r.dlc);
+  const hasArabic = regs.some(r => r.arabic);
+  if(hasUpdate) out += '<span class="f-pill update">تحديث</span>';
+  if(hasDlc) out += '<span class="f-pill dlc">DLC</span>';
+  if(hasArabic) out += '<span class="f-pill arabic">تعريب</span>';
+  return out ? `<div class="card-features">${out}</div>` : '';
+}
+
+async function load(){
+  try{
+    const res = await fetch('games.json?_=' + Date.now());
+    const data = await res.json();
+    allGames = data.games || [];
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('grid').style.display = 'grid';
+    document.getElementById('count').textContent = allGames.length;
+    render(allGames);
+  }catch(e){
+    document.getElementById('loading').innerHTML =
+      '<div class="state-title">تعذّر تحميل البيانات</div><p>تأكد من وجود ملف games.json</p>';
+  }
+}
+
+function render(games){
+  const grid = document.getElementById('grid');
+  if(!games.length){
+    grid.style.display = 'block';
+    grid.innerHTML = '<div class="state"><div class="state-title">لا توجد ألعاب</div><p>أضف أول لعبة من لوحة التحكم</p></div>';
+    return;
+  }
+  grid.style.display = 'grid';
+  grid.innerHTML = games.map((g,i) => `
+    <article class="card" data-id="${esc(g.id)}" style="animation-delay:${i*0.05}s">
+      <div class="card-cover-wrap">
+        <img class="card-cover" src="${esc(g.cover)}" alt="" loading="lazy" onerror="this.style.opacity='0'">
+        <div class="card-platforms">${renderPlatforms(g.platforms)}</div>
+        ${renderFeatures(g)}
+        <div class="card-overlay"><span class="view-pill">عرض التفاصيل</span></div>
+      </div>
+      <div class="card-body"><h3 class="card-title">${esc(g.name)}</h3></div>
+    </article>`).join('');
+
+  grid.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => {
+      const game = allGames.find(x => x.id === card.dataset.id);
+      if(game) openModal(game);
+    });
+  });
+}
+
+function renderDownloads(region){
+  let html = `<a class="download-btn primary" href="${esc(region.url)}" target="_blank" rel="noopener">
+    <span class="dl-icon">▶</span><span class="dl-label">اللعبة الأساسية</span><span class="dl-arrow">↓</span></a>`;
+  if(region.update) html += `<a class="download-btn update" href="${esc(region.update)}" target="_blank" rel="noopener">
+    <span class="dl-icon">↻</span><span class="dl-label">التحديث</span><span class="dl-arrow">↓</span></a>`;
+  if(region.dlc) html += `<a class="download-btn dlc" href="${esc(region.dlc)}" target="_blank" rel="noopener">
+    <span class="dl-icon">✦</span><span class="dl-label">الإضافات DLC</span><span class="dl-arrow">↓</span></a>`;
+  if(region.arabic) html += `<a class="download-btn arabic" href="${esc(region.arabic)}" target="_blank" rel="noopener">
+    <span class="dl-icon">◆</span><span class="dl-label">التعريب</span><span class="dl-arrow">↓</span></a>`;
+  document.getElementById('mDownloads').innerHTML = html;
+}
+
+function openModal(g){
+  document.getElementById('mTitle').textContent = g.name;
+  document.getElementById('mPlatforms').innerHTML = renderPlatforms(g.platforms);
+
+  const cover = document.getElementById('mCover');
+  cover.src = g.cover;
+  cover.style.display = 'block';
+  cover.onerror = () => { cover.style.display = 'none' };
+
+  const regions = getRegions(g);
+  const regionsBox = document.getElementById('mRegions');
+
+  if(!regions.length){
+    regionsBox.innerHTML = '';
+    document.getElementById('mDownloads').innerHTML = '<p style="text-align:center;color:var(--text-3);font-size:14px">لا توجد روابط متاحة</p>';
+  } else if(regions.length === 1){
+    const r = regions[0];
+    const hasLabel = r.region || r.region_code;
+    regionsBox.innerHTML = hasLabel ? `
+      <div class="region-label">
+        ${r.region ? esc(r.region) : 'الريجين'}
+        ${r.region_code ? `<span>${esc(r.region_code)}</span>` : ''}
+      </div>` : '';
+    renderDownloads(r);
+  } else {
+    regionsBox.innerHTML = `<div class="region-tabs">${regions.map((r,i) => `
+      <button class="region-tab${i===0?' active':''}" data-idx="${i}">
+        <span>${esc(r.region || 'ريجين '+(i+1))}</span>
+        ${r.region_code ? `<small>${esc(r.region_code)}</small>` : ''}
+      </button>`).join('')}</div>`;
+    renderDownloads(regions[0]);
+
+    document.querySelectorAll('.region-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.region-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderDownloads(regions[parseInt(tab.dataset.idx)]);
+      });
+    });
+  }
+
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('search').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase().trim();
+  render(q ? allGames.filter(g => g.name.toLowerCase().includes(q)) : allGames);
+});
+document.getElementById('modal').addEventListener('click', e => {
+  if(e.target === e.currentTarget) closeModal();
+});
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal() });
+
+load();
+</script>
+</body>
+</html>
