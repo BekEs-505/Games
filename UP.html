@@ -180,11 +180,7 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
 }
 .section-title svg{width:22px;height:22px;image-rendering:pixelated;filter:drop-shadow(0 0 4px var(--gold))}
 
-/* ═══ Stats Row ═══ */
-.stats-row{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
-  margin-bottom:20px;
-}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
 .stat-card{
   padding:14px 16px;background:var(--surface-2);
   border:3px solid var(--border-2);box-shadow:4px 4px 0 #000;
@@ -202,11 +198,8 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
   color:var(--gold-2);line-height:1;margin-bottom:6px;
   text-shadow:2px 2px 0 #000;
 }
-.stat-label{
-  font-size:13px;color:var(--text-3);letter-spacing:1px;
-}
+.stat-label{font-size:13px;color:var(--text-3);letter-spacing:1px}
 
-/* ═══ Toolbar ═══ */
 .toolbar{
   display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;
   padding:12px;background:var(--surface-2);border:2px solid var(--border-2);
@@ -224,7 +217,6 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
 .toolbar input.search-input{flex:1;min-width:200px}
 .toolbar select{cursor:pointer;min-width:140px}
 
-/* ═══ Games List ═══ */
 .games-list{display:flex;flex-direction:column;gap:10px}
 .game-item{
   background:var(--surface-2);border:3px solid var(--border-2);
@@ -259,9 +251,7 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
   overflow:hidden;text-overflow:ellipsis;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
 }
-.game-item-tags{
-  display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;
-}
+.game-item-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
 .tag{
   padding:2px 7px;font-family:'Handjet',monospace;font-size:11px;
   font-weight:600;letter-spacing:.5px;border:2px solid;background:#000;
@@ -312,7 +302,6 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
 }
 .empty-state .retry-btn{margin-top:16px}
 
-/* ═══ Forms ═══ */
 .field-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 .field-group label{
   font-size:14px;color:var(--text-2);font-weight:600;letter-spacing:1px;
@@ -337,6 +326,9 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
 .field-group input::placeholder{color:var(--text-3)}
 .field-group textarea{resize:vertical;min-height:80px}
 .field-group small{font-size:12px;color:var(--text-3);letter-spacing:.5px;margin-top:2px}
+.field-group small.hint-ok{color:var(--green)}
+.field-group small.hint-err{color:var(--red)}
+.field-group small.hint-info{color:var(--gold-3)}
 .field-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .field-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .input-wrap{position:relative}
@@ -443,7 +435,46 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
   padding-top:16px;border-top:2px solid var(--border);
 }
 
-/* ═══ Modal ═══ */
+.draft-banner{
+  padding:12px 14px;background:rgba(255,204,0,.08);
+  border-left:4px solid var(--gold);border-right:4px solid var(--gold);
+  color:var(--gold-2);font-size:14px;letter-spacing:.5px;
+  margin-bottom:16px;box-shadow:3px 3px 0 #000;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.draft-banner .txt{flex:1;min-width:200px}
+.draft-banner b{color:var(--gold)}
+.draft-banner button{
+  padding:4px 10px;font-size:12px;border-width:2px;box-shadow:2px 2px 0 #000;
+}
+
+.diagnostic-box{
+  margin-top:16px;padding:14px;background:var(--surface-2);
+  border:2px solid var(--border-2);box-shadow:3px 3px 0 #000;
+}
+.diagnostic-row{
+  display:flex;align-items:flex-start;gap:10px;padding:8px 0;
+  border-bottom:1px dashed var(--border);
+  font-size:14px;letter-spacing:.5px;
+}
+.diagnostic-row:last-child{border-bottom:none}
+.diagnostic-icon{
+  width:20px;height:20px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Press Start 2P',monospace;font-size:10px;
+  margin-top:2px;
+}
+.diagnostic-icon.ok{color:var(--green)}
+.diagnostic-icon.err{color:var(--red)}
+.diagnostic-icon.warn{color:var(--amber)}
+.diagnostic-icon.load{color:var(--cyan);animation:pulseDot .8s steps(2) infinite}
+.diagnostic-text{flex:1;color:var(--text-2);line-height:1.6}
+.diagnostic-text b{color:var(--text)}
+.diagnostic-text .code{
+  background:#000;padding:1px 6px;font-family:'Handjet',monospace;
+  color:var(--gold-2);font-size:13px;
+}
+
 .modal-overlay{
   position:fixed;inset:0;z-index:200;
   background:rgba(4,4,10,.92);backdrop-filter:blur(6px);
@@ -472,21 +503,6 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
   background:var(--red);color:#fff;border-color:var(--red);
   transform:translate(-2px,-2px);box-shadow:5px 5px 0 #000;
 }
-.modal-cover-wrap{
-  background:radial-gradient(ellipse at center,#1a1a2e 0%,#0a0a14 100%);
-  padding:26px 24px;display:flex;align-items:center;justify-content:center;
-  min-height:220px;border-bottom:3px solid var(--border);position:relative;
-}
-.modal-cover-wrap::after{
-  content:'';position:absolute;inset:0;
-  background:repeating-linear-gradient(0deg, rgba(0,0,0,.3) 0 1px, transparent 1px 3px);
-  pointer-events:none;
-}
-.modal-cover{
-  max-width:100%;max-height:40vh;object-fit:contain;image-rendering:pixelated;
-  box-shadow:6px 6px 0 #000, 0 0 0 3px var(--gold-3);display:block;
-  position:relative;z-index:1;
-}
 .modal-body{padding:20px 22px 24px}
 .modal-title{
   font-family:'Handjet',monospace;font-size:28px;font-weight:700;
@@ -499,7 +515,6 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
 }
 .modal-actions .btn{flex:1;justify-content:center;min-width:120px}
 
-/* Detail specific */
 .detail-header{
   display:flex;gap:16px;margin-bottom:16px;padding-bottom:16px;
   border-bottom:2px solid var(--border);
@@ -523,7 +538,6 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
 .detail-platforms{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
 .detail-meta{font-size:13px;color:var(--text-3);letter-spacing:.5px;line-height:1.7}
 .detail-meta span{color:var(--gold-3)}
-
 .detail-section-title{
   font-family:'Handjet',monospace;font-size:16px;font-weight:700;
   color:var(--gold-2);margin-bottom:10px;letter-spacing:1px;
@@ -580,10 +594,12 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
   margin-bottom:16px;box-shadow:3px 3px 0 #000;
 }
 .alert.warn{border-color:var(--amber);color:var(--amber)}
+.alert.danger{border-color:var(--red);color:var(--red)}
 .alert b{color:var(--gold);font-weight:700}
 .alert code{color:var(--gold-2);background:#000;padding:1px 6px;font-family:'Handjet',monospace}
+.alert ul{margin:8px 0 0 20px;line-height:1.8}
+.alert li{padding:2px 0}
 
-/* Toast */
 .toast-container{
   position:fixed;bottom:20px;left:20px;z-index:10000;
   display:flex;flex-direction:column;gap:8px;pointer-events:none;
@@ -758,6 +774,11 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
       <span id="formTitleText">إضافة لعبة جديدة</span>
     </div>
 
+    <div id="draftBanner" class="draft-banner" style="display:none">
+      <span class="txt">💾 <b>لديك مسودة غير محفوظة</b> — تم استعادتها تلقائياً</span>
+      <button class="btn btn-sm btn-danger" id="clearDraftBtn">حذف المسودة</button>
+    </div>
+
     <input type="hidden" id="editingId" value="">
 
     <div class="field-row-2">
@@ -802,9 +823,14 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
     </div>
 
     <div class="alert warn">
-      <b>⚠ ملاحظة أمنية:</b> التوكن يُحفظ في متصفحك (localStorage) ويُرسل مباشرة إلى GitHub API.
-      استخدم <code>Fine-grained token</code> بصلاحيات <code>Contents: Read &amp; Write</code> على المستودع فقط —
-      ولا تشارك هذا الملف مع أحد بعد حفظ التوكن.
+      <b>⚠ إذا كنت تستخدم Fine-grained token:</b> يجب إضافة المستودع يدوياً إلى قائمة صلاحيات التوكن:
+      <ul>
+        <li>اذهب إلى: <code>GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens</code></li>
+        <li>افتح توكنك أو أنشئ واحداً جديداً</li>
+        <li>في قسم <code>Repository access</code> اختر <code>Only select repositories</code> وأضف مستودعك</li>
+        <li>في قسم <code>Permissions → Contents</code> اختر <code>Read and write</code></li>
+      </ul>
+      بدون هذه الخطوات، ستحصل دائماً على خطأ <code>404 Not Found</code>.
     </div>
 
     <div class="field-row-2">
@@ -813,8 +839,9 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
         <input type="text" id="ghUser" placeholder="username" autocomplete="off">
       </div>
       <div class="field-group">
-        <label>المستودع (owner/repo) <span class="req">*</span></label>
-        <input type="text" id="ghRepo" placeholder="username/repo-name" autocomplete="off">
+        <label>المستودع <span class="req">*</span></label>
+        <input type="text" id="ghRepo" placeholder="repo-name أو username/repo-name أو رابط كامل" autocomplete="off">
+        <small id="repoPreview" class="hint-info"></small>
       </div>
     </div>
 
@@ -831,10 +858,12 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
       <div class="field-group">
         <label>الفرع (Branch)</label>
         <input type="text" id="ghBranch" placeholder="main" value="main">
+        <small>عادةً <code>main</code> أو <code>master</code></small>
       </div>
       <div class="field-group">
         <label>مسار الملف</label>
         <input type="text" id="ghPath" placeholder="games.json" value="games.json">
+        <small>إذا كان في مجلد فرعي: <code>data/games.json</code></small>
       </div>
     </div>
 
@@ -843,8 +872,16 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
         <svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges"><rect x="0" y="0" width="6" height="1"/><rect x="0" y="1" width="1" height="6"/><rect x="0" y="7" width="6" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="1" y="2" width="4" height="3"/></svg>
         حفظ ومزامنة
       </button>
-      <button class="btn btn-success" id="testConnectionBtn">اختبار الاتصال</button>
+      <button class="btn btn-success" id="testConnectionBtn">🔍 تشخيص شامل</button>
       <button class="btn btn-danger" id="clearSettingsBtn">مسح البيانات</button>
+    </div>
+
+    <div class="diagnostic-box" id="diagnosticBox" style="display:none">
+      <div class="section-title" style="font-size:16px;margin-bottom:12px">
+        <svg viewBox="0 0 8 8" fill="currentColor" style="width:16px;height:16px;image-rendering:pixelated"><rect x="1" y="0" width="6" height="1"/><rect x="0" y="1" width="1" height="6"/><rect x="7" y="1" width="1" height="6"/><rect x="1" y="7" width="6" height="1"/></svg>
+        نتيجة التشخيص
+      </div>
+      <div id="diagnosticResults"></div>
     </div>
   </div>
 </main>
@@ -893,9 +930,9 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 //  Utilities
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 const $ = id => document.getElementById(id);
 const esc = s => String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -932,37 +969,115 @@ function setStatus(state, text){
   $('statusText').textContent = text;
 }
 
-// ═══════════════════════════════════════════════════════
+function debounce(fn, ms){
+  let t;
+  return function(...args){
+    clearTimeout(t);
+    t = setTimeout(() => fn.apply(this, args), ms);
+  };
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  REPO RESOLUTION — يقبل أي صيغة للمستودع
+// ═══════════════════════════════════════════════════════════════
+function resolveRepo(input, user){
+  input = (input || '').trim();
+  user = (user || '').trim();
+
+  if (!input) return { owner:'', repo:'', full:'', valid:false };
+
+  // Remove URL prefixes and .git suffix
+  let cleaned = input
+    .replace(/^https?:\/\/github\.com\//i, '')
+    .replace(/\.git$/i, '')
+    .replace(/\/+$/, '')
+    .trim();
+
+  // If it contains /, split owner/repo
+  if (cleaned.includes('/')){
+    const parts = cleaned.split('/').filter(Boolean);
+    if (parts.length >= 2){
+      return { owner: parts[0], repo: parts[1], full: parts[0] + '/' + parts[1], valid: true };
+    }
+  }
+
+  // Just repo name → use provided username
+  if (user){
+    return { owner: user, repo: cleaned, full: user + '/' + cleaned, valid: true };
+  }
+
+  // No user and no slash → can't resolve
+  return { owner:'', repo: cleaned, full:'', valid:false };
+}
+
+// ═══════════════════════════════════════════════════════════════
 //  Settings
-// ═══════════════════════════════════════════════════════
-const SETTINGS_KEY = 'bekes_gh_settings';
-let settings = { user:'', token:'', repo:'', branch:'main', path:'games.json' };
+// ═══════════════════════════════════════════════════════════════
+const SETTINGS_KEY = 'bekes_gh_settings_v2';
+let settings = {
+  user:'', token:'', repoInput:'', repo:'', branch:'main', path:'games.json'
+};
 
 function loadSettings(){
-  try{
+  try {
     const raw = localStorage.getItem(SETTINGS_KEY);
-    if (raw) settings = { ...settings, ...JSON.parse(raw) };
-  }catch(e){}
+    if (raw){
+      const parsed = JSON.parse(raw);
+      settings = { ...settings, ...parsed };
+    }
+  } catch(e){}
   $('ghUser').value = settings.user || '';
-  $('ghRepo').value = settings.repo || '';
+  $('ghRepo').value = settings.repoInput || settings.repo || '';
   $('ghToken').value = settings.token || '';
   $('ghBranch').value = settings.branch || 'main';
   $('ghPath').value = settings.path || 'games.json';
+  updateRepoPreview();
 }
-function saveSettingsToStorage(){ localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
+
+function saveSettingsToStorage(){
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+}
+
+function applySettingsFromForm(){
+  settings.user = $('ghUser').value.trim();
+  settings.repoInput = $('ghRepo').value.trim();
+  settings.token = $('ghToken').value.trim();
+  settings.branch = $('ghBranch').value.trim() || 'main';
+  settings.path = $('ghPath').value.trim() || 'games.json';
+  const resolved = resolveRepo(settings.repoInput, settings.user);
+  settings.repo = resolved.full;
+  settings.repoValid = resolved.valid;
+  return resolved;
+}
+
+function updateRepoPreview(){
+  const resolved = resolveRepo($('ghRepo').value, $('ghUser').value);
+  const el = $('repoPreview');
+  if (!resolved.valid){
+    el.className = 'hint-err';
+    el.textContent = $('ghRepo').value.trim()
+      ? '⚠ أدخل اسم المستودع أو username/repo'
+      : '';
+  } else {
+    el.className = 'hint-ok';
+    el.innerHTML = '✓ سيتم استخدام: <b>' + esc(resolved.full) + '</b>';
+  }
+}
+
 function clearSettings(){
   localStorage.removeItem(SETTINGS_KEY);
-  settings = { user:'', token:'', repo:'', branch:'main', path:'games.json' };
+  settings = { user:'', token:'', repoInput:'', repo:'', branch:'main', path:'games.json' };
   loadSettings();
   state.games = [];
   state.sha = null;
   renderGames();
   setStatus('warn', 'غير متصل');
+  $('diagnosticBox').style.display = 'none';
 }
 
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 //  GitHub API
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 function ghHeaders(){
   return {
     'Authorization': 'Bearer ' + settings.token,
@@ -972,66 +1087,252 @@ function ghHeaders(){
   };
 }
 
+function ghErrorMessage(status, body){
+  const msg = (body && body.message) ? body.message : 'HTTP ' + status;
+  if (status === 401) return 'التوكن غير صالح أو منتهي — ' + msg;
+  if (status === 403) return 'صلاحيات غير كافية — ' + msg;
+  if (status === 404) return 'غير موجود أو لا تملك صلاحية الوصول — ' + msg;
+  if (status === 409) return 'تعارض في الملف (SHA قديم) — أعد المحاولة';
+  if (status === 422) return 'بيانات غير صالحة — ' + msg;
+  return msg;
+}
+
 async function ghGetFile(){
   const url = `https://api.github.com/repos/${settings.repo}/contents/${encodeURIComponent(settings.path)}?ref=${encodeURIComponent(settings.branch)}`;
   const res = await fetch(url, { headers: ghHeaders() });
-  if (res.status === 404) return { sha:null, data:{ games:[] } };
-  if (res.status === 401) throw new Error('التوكن غير صالح أو منتهي');
-  if (res.status === 403) throw new Error('لا تملك صلاحية الوصول للمستودع');
-  if (res.status === 404) throw new Error('المستودع غير موجود');
+  if (res.status === 404){
+    return { sha:null, data:{ games:[] }, exists:false };
+  }
   if (!res.ok){
     const err = await res.json().catch(()=>({message: res.statusText}));
-    throw new Error(err.message || ('HTTP ' + res.status));
+    throw new Error(ghErrorMessage(res.status, err));
   }
   const json = await res.json();
   const content = b64Decode(json.content || '');
   let parsed;
-  try { parsed = JSON.parse(content); } catch(e){ parsed = { games:[] }; }
+  try { parsed = JSON.parse(content); }
+  catch(e){ throw new Error('الملف "' + settings.path + '" موجود لكنه ليس JSON صالحاً'); }
+
+  // Handle various shapes
+  if (Array.isArray(parsed)) parsed = { games: parsed };
   if (!parsed || typeof parsed !== 'object') parsed = { games:[] };
   if (!Array.isArray(parsed.games)) parsed.games = [];
-  return { sha: json.sha, data: parsed };
+
+  return { sha: json.sha, data: parsed, exists:true };
 }
 
 async function ghPutFile(data, sha, commitMsg){
   const url = `https://api.github.com/repos/${settings.repo}/contents/${encodeURIComponent(settings.path)}`;
   const content = b64Encode(JSON.stringify(data, null, 2));
   const body = {
-    message: commitMsg || 'Update games.json via BekEs panel',
+    message: commitMsg || 'Update ' + settings.path + ' via BekEs panel',
     content: content,
     branch: settings.branch
   };
   if (sha) body.sha = sha;
+
   const res = await fetch(url, {
     method: 'PUT',
     headers: ghHeaders(),
     body: JSON.stringify(body)
   });
   if (!res.ok){
-    if (res.status === 409) throw new Error('تعارض في الملف — حدّث الصفحة وأعد المحاولة');
-    if (res.status === 401) throw new Error('التوكن غير صالح');
-    if (res.status === 403) throw new Error('لا تملك صلاحية الكتابة');
     const err = await res.json().catch(()=>({message: res.statusText}));
-    throw new Error(err.message || ('HTTP ' + res.status));
+    throw new Error(ghErrorMessage(res.status, err));
   }
   return await res.json();
 }
 
-async function testConnection(silent = false){
-  if (!settings.repo || !settings.token || !settings.user){
-    if (!silent) toast('أكمل بيانات GitHub أولاً', 'error');
-    return false;
+// ═══════════════════════════════════════════════════════════════
+//  COMPREHENSIVE DIAGNOSTICS
+// ═══════════════════════════════════════════════════════════════
+async function runDiagnostics(){
+  const box = $('diagnosticBox');
+  const out = $('diagnosticResults');
+  box.style.display = 'block';
+  out.innerHTML = '';
+  setLoading(true);
+
+  function add(icon, text){
+    const row = document.createElement('div');
+    row.className = 'diagnostic-row';
+    row.innerHTML = `<div class="diagnostic-icon ${icon}">${
+      icon === 'ok' ? '✓' : icon === 'err' ? '✕' : icon === 'warn' ? '⚠' : '◌'
+    }</div><div class="diagnostic-text">${text}</div>`;
+    out.appendChild(row);
+    return row;
   }
-  if (!silent) setLoading(true);
+
+  function resolveSettingsOrFail(){
+    const resolved = applySettingsFromForm();
+    if (!resolved.valid){
+      add('err', 'المستودع غير محدد بشكل صحيح — املأ اسم المستودع أو <b>owner/repo</b>');
+      return null;
+    }
+    return resolved;
+  }
+
+  // Step 0: Check form values
+  const resolved = resolveSettingsOrFail();
+  if (!resolved){ setLoading(false); return; }
+
+  if (!settings.token){
+    add('err', 'التوكن فارغ — ألصق التوكن أولاً');
+    setLoading(false);
+    return;
+  }
+
+  // Step 1: Token validity via /user
+  const loading1 = add('load', 'جارٍ التحقق من صحة التوكن...');
+  let tokenUser = null;
+  try {
+    const res = await fetch('https://api.github.com/user', { headers: ghHeaders() });
+    if (res.ok){
+      tokenUser = await res.json();
+      loading1.remove();
+      add('ok', `التوكن صالح ✓ — مسجل باسم: <b>${esc(tokenUser.login)}</b>`);
+      if (settings.user && tokenUser.login.toLowerCase() !== settings.user.toLowerCase()){
+        add('warn', `تنبيه: اسم المستخدم في الإعدادات (<b>${esc(settings.user)}</b>) مختلف عن مالك التوكن (<b>${esc(tokenUser.login)}</b>). سيتم استخدام المستودع: <b>${esc(resolved.full)}</b>`);
+      }
+    } else {
+      const err = await res.json().catch(()=>({}));
+      loading1.remove();
+      add('err', 'التوكن غير صالح: ' + esc(ghErrorMessage(res.status, err)));
+      setLoading(false);
+      return;
+    }
+  } catch(e){
+    loading1.remove();
+    add('err', 'فشل الاتصال بـ GitHub: ' + esc(e.message));
+    setLoading(false);
+    return;
+  }
+
+  // Step 2: Repo access
+  const loading2 = add('load', 'جارٍ التحقق من المستودع <b>' + esc(settings.repo) + '</b>...');
+  let repoObj = null;
   try {
     const res = await fetch(`https://api.github.com/repos/${settings.repo}`, { headers: ghHeaders() });
-    if (!res.ok){
-      if (res.status === 401) throw new Error('التوكن غير صالح');
-      if (res.status === 404) throw new Error('المستودع غير موجود');
-      const err = await res.json().catch(()=>({message: res.statusText}));
-      throw new Error(err.message || ('HTTP ' + res.status));
+    if (res.ok){
+      repoObj = await res.json();
+      loading2.remove();
+      add('ok', `المستودع موجود ✓ — <b>${esc(repoObj.full_name)}</b>${repoObj.private ? ' (خاص)' : ' (عام)'}`);
+
+      // Check permissions
+      const perms = repoObj.permissions || {};
+      if (perms.push || perms.admin || perms.maintain){
+        add('ok', 'لديك صلاحية الكتابة على المستودع ✓');
+      } else {
+        add('err', 'ليس لديك صلاحية كتابة — تحتاج <b>Contents: Read and write</b> على التوكن. الصلاحيات الحالية: ' + esc(JSON.stringify(perms)));
+      }
+
+      // Check default branch
+      if (repoObj.default_branch && settings.branch !== repoObj.default_branch){
+        add('warn', `تنبيه: الفرع الافتراضي للمستودع هو <b>${esc(repoObj.default_branch)}</b> لكنك تستخدم <b>${esc(settings.branch)}</b>`);
+      }
+    } else {
+      const err = await res.json().catch(()=>({}));
+      loading2.remove();
+      add('err', 'فشل الوصول للمستودع (' + res.status + '): ' + esc(ghErrorMessage(res.status, err)));
+
+      if (res.status === 404){
+        add('warn', 'أسباب محتملة لخطأ 404:');
+        add('warn', '1. اسم المستودع مكتوب خطأ — تحقق من <b>' + esc(settings.repo) + '</b>');
+        add('warn', '2. التوكن Fine-grained ولم تُضِف هذا المستودع لقائمة <b>Only select repositories</b>');
+        add('warn', '3. المستودع خاص والتوكن لا يملك صلاحية <b>Contents: Read</b>');
+        add('warn', '4. اسم المستخدم مختلف عن مالك التوكن ولا تملك صلاحية على مستودعاته');
+      }
+      setLoading(false);
+      return;
     }
-    const repo = await res.json();
-    if (!silent) toast('متصل: ' + repo.full_name, 'success');
+  } catch(e){
+    loading2.remove();
+    add('err', 'فشل التحقق من المستودع: ' + esc(e.message));
+    setLoading(false);
+    return;
+  }
+
+  // Step 3: Branch check
+  const loading3 = add('load', 'جارٍ التحقق من الفرع <b>' + esc(settings.branch) + '</b>...');
+  try {
+    const res = await fetch(`https://api.github.com/repos/${settings.repo}/branches/${encodeURIComponent(settings.branch)}`, { headers: ghHeaders() });
+    if (res.ok){
+      const branch = await res.json();
+      loading3.remove();
+      add('ok', `الفرع موجود ✓ — <b>${esc(branch.name)}</b>`);
+    } else if (res.status === 404){
+      loading3.remove();
+      add('err', `الفرع <b>${esc(settings.branch)}</b> غير موجود — جرّب <b>main</b> أو <b>master</b>`);
+    } else {
+      loading3.remove();
+      add('warn', 'تعذّر التحقق من الفرع (' + res.status + ')');
+    }
+  } catch(e){
+    loading3.remove();
+    add('warn', 'تعذّر التحقق من الفرع: ' + esc(e.message));
+  }
+
+  // Step 4: File read
+  const loading4 = add('load', 'جارٍ قراءة <b>' + esc(settings.path) + '</b>...');
+  try {
+    const url = `https://api.github.com/repos/${settings.repo}/contents/${encodeURIComponent(settings.path)}?ref=${encodeURIComponent(settings.branch)}`;
+    const res = await fetch(url, { headers: ghHeaders() });
+    if (res.ok){
+      const file = await res.json();
+      loading4.remove();
+      const sizeKB = (file.size / 1024).toFixed(1);
+      add('ok', `الملف موجود ✓ — الحجم: <b>${sizeKB} KB</b>`);
+
+      try {
+        const content = b64Decode(file.content || '');
+        const parsed = JSON.parse(content);
+        let count = 0;
+        if (Array.isArray(parsed)) count = parsed.length;
+        else if (parsed && Array.isArray(parsed.games)) count = parsed.games.length;
+
+        add('ok', `الملف JSON صالح ✓ — يحتوي على <b>${count}</b> لعبة`);
+        if (count > 0){
+          add('ok', '🎉 كل شيء جاهز — اضغط "حفظ ومزامنة" وسيتم تحميل الألعاب');
+        }
+      } catch(e){
+        add('err', 'الملف موجود لكن ليس JSON صالحاً: ' + esc(e.message));
+        add('warn', 'تحقق من محتوى الملف — قد يكون فيه خطأ في الصيغة');
+      }
+    } else if (res.status === 404){
+      loading4.remove();
+      add('warn', `الملف <b>${esc(settings.path)}</b> غير موجود بعد — سيتم إنشاؤه تلقائياً عند أول حفظ`);
+      add('warn', 'إذا كنت متأكداً أنه موجود، تحقق من:');
+      add('warn', '1. المسار صحيح (مثال: <b>games.json</b> أو <b>data/games.json</b>)');
+      add('warn', '2. الملف على نفس الفرع <b>' + esc(settings.branch) + '</b>');
+    } else {
+      const err = await res.json().catch(()=>({}));
+      loading4.remove();
+      add('err', 'فشل قراءة الملف (' + res.status + '): ' + esc(ghErrorMessage(res.status, err)));
+    }
+  } catch(e){
+    loading4.remove();
+    add('err', 'فشل قراءة الملف: ' + esc(e.message));
+  }
+
+  setLoading(false);
+  return tokenUser && repoObj;
+}
+
+async function testConnection(silent = false){
+  if (!silent) setLoading(true);
+  try {
+    applySettingsFromForm();
+    if (!settings.repoValid){
+      if (!silent) toast('اسم المستودع غير صالح', 'error');
+      return false;
+    }
+    const res = await fetch(`https://api.github.com/repos/${settings.repo}`, { headers: ghHeaders() });
+    if (!res.ok){
+      if (!silent) toast('فشل الاتصال — استخدم "تشخيص شامل" لمعرفة السبب', 'error');
+      setStatus('err', 'فشل الاتصال');
+      return false;
+    }
+    if (!silent) toast('متصل: ' + settings.repo, 'success');
     setStatus('ok', 'متصل');
     return true;
   } catch(err){
@@ -1043,9 +1344,9 @@ async function testConnection(silent = false){
   }
 }
 
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 //  State
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 let state = {
   games: [],
   sha: null,
@@ -1055,9 +1356,9 @@ let state = {
   detailGameId: null
 };
 
-// ═══════════════════════════════════════════════════════
-//  Load games — AUTO DETECTION
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
+//  Auto-detect games
+// ═══════════════════════════════════════════════════════════════
 async function loadGames(showToast = true){
   if (!settings.repo || !settings.token){
     setStatus('warn', 'أكمل الإعدادات');
@@ -1068,16 +1369,22 @@ async function loadGames(showToast = true){
   setStatus('loading', 'جاري المزامنة...');
   state.loadError = null;
   try {
-    const { sha, data } = await ghGetFile();
+    const { sha, data, exists } = await ghGetFile();
     state.sha = sha;
     state.games = data.games || [];
     setStatus('ok', 'متصل');
     renderGames();
-    if (showToast) toast('تمت مزامنة ' + state.games.length + ' لعبة', 'success');
+    if (showToast){
+      toast(exists
+        ? 'تمت مزامنة ' + state.games.length + ' لعبة ✓'
+        : 'الملف غير موجود — سيُنشأ عند أول حفظ',
+        exists ? 'success' : 'info'
+      );
+    }
   } catch(err){
     state.loadError = err.message;
     setStatus('err', 'فشل التحميل');
-    if (showToast) toast('فشل المزامنة: ' + err.message, 'error');
+    if (showToast) toast('فشل المزامنة: ' + err.message, 'error', 5000);
     renderGames();
   } finally {
     setLoading(false);
@@ -1093,13 +1400,13 @@ async function saveToGithub(commitMsg){
   try {
     const fresh = await ghGetFile();
     const payload = { games: state.games };
-    await ghPutFile(payload, fresh.sha, commitMsg);
-    state.sha = fresh.sha;
+    const result = await ghPutFile(payload, fresh.sha, commitMsg);
+    state.sha = result.content.sha;
     toast('تم الرفع إلى GitHub ✓', 'success');
     setStatus('ok', 'متصل');
     return true;
   } catch(err){
-    toast('فشل الرفع: ' + err.message, 'error');
+    toast('فشل الرفع: ' + err.message, 'error', 6000);
     setStatus('err', 'فشل الرفع');
     return false;
   } finally {
@@ -1107,33 +1414,25 @@ async function saveToGithub(commitMsg){
   }
 }
 
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 //  Filtering & Sorting
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 function getFilteredGames(){
   const q = ($('searchGames').value || '').toLowerCase().trim();
   const sort = $('sortGames').value;
   let list = [...state.games];
   if (q) list = list.filter(g => (g.name||'').toLowerCase().includes(q));
-  if (sort === 'newest') {
-    // games are already inserted at front, so index 0 is newest
-    // but if added field exists, sort by it
-    list.sort((a,b) => (b.added||'').localeCompare(a.added||''));
-  } else if (sort === 'oldest') {
-    list.sort((a,b) => (a.added||'').localeCompare(b.added||''));
-  } else if (sort === 'name-asc') {
-    list.sort((a,b) => (a.name||'').localeCompare(b.name||'', 'ar'));
-  } else if (sort === 'name-desc') {
-    list.sort((a,b) => (b.name||'').localeCompare(a.name||'', 'ar'));
-  }
+  if (sort === 'newest') list.sort((a,b) => (b.added||'').localeCompare(a.added||''));
+  else if (sort === 'oldest') list.sort((a,b) => (a.added||'').localeCompare(b.added||''));
+  else if (sort === 'name-asc') list.sort((a,b) => (a.name||'').localeCompare(b.name||'', 'ar'));
+  else if (sort === 'name-desc') list.sort((a,b) => (b.name||'').localeCompare(a.name||'', 'ar'));
   return list;
 }
 
-// ═══════════════════════════════════════════════════════
-//  Render games + stats
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
+//  Render games
+// ═══════════════════════════════════════════════════════════════
 function renderGames(){
-  // Stats
   const totalRegions = state.games.reduce((s,g) => s + ((g.regions||[]).length), 0);
   const allPlats = new Set();
   state.games.forEach(g => (g.platforms||[]).forEach(p => allPlats.add(p)));
@@ -1144,18 +1443,16 @@ function renderGames(){
 
   const container = $('gamesContainer');
 
-  // Error state
   if (state.loadError){
     container.innerHTML = `<div class="empty-state">
       <div class="big" style="color:var(--red)">✕ خطأ في المزامنة</div>
       <div>${esc(state.loadError)}</div>
-      <div class="hint">تحقق من الإعدادات ثم أعد المحاولة</div>
+      <div class="hint">اذهب إلى "الإعدادات" → اضغط "تشخيص شامل" لمعرفة السبب</div>
       <button class="btn btn-primary retry-btn" onclick="loadGames(true)">إعادة المحاولة</button>
     </div>`;
     return;
   }
 
-  // Empty
   if (!state.games.length){
     container.innerHTML = `<div class="empty-state">
       <div class="big">◈ لا توجد ألعاب ◈</div>
@@ -1165,7 +1462,6 @@ function renderGames(){
     return;
   }
 
-  // Filtered empty
   const filtered = getFilteredGames();
   if (!filtered.length){
     container.innerHTML = `<div class="empty-state">
@@ -1206,10 +1502,8 @@ function renderGames(){
     </div>
   `).join('')}</div>`;
 
-  // Bind click handlers
   container.querySelectorAll('.game-item').forEach(item => {
     item.addEventListener('click', (e) => {
-      // Ignore if clicked on action buttons
       if (e.target.closest('[data-action]')) return;
       openDetail(item.dataset.id);
     });
@@ -1222,35 +1516,28 @@ function renderGames(){
   });
 }
 
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 //  Detail modal
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 function openDetail(id){
   const g = state.games.find(x => x.id === id);
   if (!g) return;
   state.detailGameId = id;
-
   $('detailName').textContent = g.name || '(بدون اسم)';
-
   const coverEl = $('detailCover');
-  if (g.cover){
-    coverEl.innerHTML = `<img src="${esc(g.cover)}" alt="" onerror="this.style.display='none'">`;
-  } else {
-    coverEl.innerHTML = '';
-  }
+  coverEl.innerHTML = g.cover ? `<img src="${esc(g.cover)}" alt="" onerror="this.style.display='none'">` : '';
 
   $('detailPlatforms').innerHTML = (g.platforms||[])
     .map(p => `<span class="tag ${esc(p)}">${esc(p.toUpperCase())}</span>`).join('') || '<span style="color:var(--text-3);font-size:13px">—</span>';
 
-  const totalRegions = (g.regions||[]).length;
   $('detailMeta').innerHTML = `
-    <div>📦 <span>${totalRegions}</span> ريجين</div>
+    <div>📦 <span>${(g.regions||[]).length}</span> ريجين</div>
     ${g.added ? `<div>📅 أُضيفت: <span>${esc(g.added)}</span></div>` : ''}
     <div>🆔 <span>${esc(g.id)}</span></div>
   `;
 
   const regionsBox = $('detailRegions');
-  if (!totalRegions){
+  if (!(g.regions||[]).length){
     regionsBox.innerHTML = '<div style="color:var(--text-3);padding:12px;text-align:center;font-size:14px">لا توجد ريجينات</div>';
   } else {
     regionsBox.innerHTML = g.regions.map((r, i) => {
@@ -1278,9 +1565,9 @@ function closeDetail(){
   state.detailGameId = null;
 }
 
-// ═══════════════════════════════════════════════════════
-//  Delete confirmation modal
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
+//  Delete modal
+// ═══════════════════════════════════════════════════════════════
 function openDeleteConfirm(id){
   const g = state.games.find(x => x.id === id);
   if (!g) return;
@@ -1304,7 +1591,6 @@ async function confirmDelete(){
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span> جاري الحذف...';
 
-  // Close detail modal if it's open for the same game
   if (state.detailGameId === id) closeDetail();
   closeDeleteConfirm();
 
@@ -1314,7 +1600,6 @@ async function confirmDelete(){
 
   const ok = await saveToGithub('Delete game: ' + game.name);
   if (!ok){
-    // Rollback
     state.games = backup;
     renderGames();
   } else {
@@ -1325,9 +1610,9 @@ async function confirmDelete(){
   btn.innerHTML = 'نعم، احذف نهائياً';
 }
 
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 //  Platforms
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 const PLATFORMS = [
   { code:'ps5', label:'PS5' }, { code:'ps4', label:'PS4' }, { code:'ps3', label:'PS3' },
   { code:'xsx', label:'Xbox Series' }, { code:'xone', label:'Xbox One' },
@@ -1346,6 +1631,7 @@ function renderPlatformsGrid(){
   grid.querySelectorAll('input[type=checkbox]').forEach(cb => {
     cb.addEventListener('change', () => {
       cb.closest('.platform-check').classList.toggle('on', cb.checked);
+      scheduleSaveDraft();
     });
   });
 }
@@ -1359,9 +1645,9 @@ function setSelectedPlatforms(plats){
   });
 }
 
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 //  Region blocks
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 function regionBlockHTML(region = {}, idx = 0){
   return `
     <div class="region-block">
@@ -1409,6 +1695,10 @@ function addRegionBlock(region = {}){
   block.querySelector('.remove-region').addEventListener('click', () => {
     block.remove();
     renumberRegions();
+    scheduleSaveDraft();
+  });
+  block.querySelectorAll('input').forEach(inp => {
+    inp.addEventListener('input', scheduleSaveDraft);
   });
   container.appendChild(block);
   renumberRegions();
@@ -1440,9 +1730,9 @@ function clearRegions(){
   addRegionBlock();
 }
 
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 //  Cover preview
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 $('gameCover').addEventListener('input', e => {
   const url = e.target.value.trim();
   const preview = $('coverPreview');
@@ -1453,10 +1743,94 @@ $('gameCover').addEventListener('input', e => {
   preview.innerHTML = `<img src="${esc(url)}" alt="" onerror="this.parentElement.innerHTML='<div class=\\'empty\\'>رابط غير صالح</div>'">`;
 });
 
-// ═══════════════════════════════════════════════════════
-//  Add / Edit form
-// ═══════════════════════════════════════════════════════
-function resetForm(){
+// ═══════════════════════════════════════════════════════════════
+//  DRAFT SYSTEM — حفظ تلقائي واستعادة
+// ═══════════════════════════════════════════════════════════════
+const DRAFT_KEY = 'bekes_draft_v2';
+const UI_STATE_KEY = 'bekes_ui_state_v2';
+
+function captureDraft(){
+  const draft = {
+    name: $('gameName').value,
+    cover: $('gameCover').value,
+    platforms: getSelectedPlatforms(),
+    regions: collectRegions(),
+    editingId: state.editingId,
+    timestamp: Date.now()
+  };
+  return draft;
+}
+
+function hasContent(d){
+  return !!(d.name || d.cover || d.platforms.length || d.regions.some(r => r.url || r.region || r.region_code));
+}
+
+function saveDraftNow(){
+  const draft = captureDraft();
+  if (hasContent(draft)){
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch(e){}
+  } else {
+    localStorage.removeItem(DRAFT_KEY);
+  }
+}
+
+const scheduleSaveDraft = debounce(saveDraftNow, 400);
+
+function loadDraftFromStorage(){
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw);
+    if (!hasContent(d)) return null;
+    return d;
+  } catch(e){ return null; }
+}
+
+function applyDraft(d){
+  $('gameName').value = d.name || '';
+  $('gameCover').value = d.cover || '';
+  $('gameCover').dispatchEvent(new Event('input'));
+  setSelectedPlatforms(d.platforms || []);
+  $('regionsContainer').innerHTML = '';
+  (d.regions && d.regions.length ? d.regions : [{}]).forEach(r => addRegionBlock(r));
+  if (d.editingId){
+    state.editingId = d.editingId;
+    $('editingId').value = d.editingId;
+    const game = state.games.find(g => g.id === d.editingId);
+    $('formTitleText').textContent = 'تعديل: ' + (game ? game.name : '(لعبة)');
+    $('saveBtnText').textContent = 'حفظ التعديلات ورفعها';
+    $('cancelEditBtn').style.display = 'inline-flex';
+  }
+}
+
+function clearDraft(){
+  localStorage.removeItem(DRAFT_KEY);
+  $('draftBanner').style.display = 'none';
+}
+
+function saveUIState(){
+  try {
+    const ui = {
+      tab: document.querySelector('.tab.active')?.dataset.tab || 'games',
+      search: $('searchGames').value || '',
+      sort: $('sortGames').value || 'newest'
+    };
+    localStorage.setItem(UI_STATE_KEY, JSON.stringify(ui));
+  } catch(e){}
+}
+
+function loadUIState(){
+  try {
+    const raw = localStorage.getItem(UI_STATE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch(e){ return null; }
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  Add/Edit form
+// ═══════════════════════════════════════════════════════════════
+function resetForm(clearDraftToo = true){
   state.editingId = null;
   $('editingId').value = '';
   $('gameName').value = '';
@@ -1467,6 +1841,10 @@ function resetForm(){
   $('formTitleText').textContent = 'إضافة لعبة جديدة';
   $('saveBtnText').textContent = 'حفظ ورفع إلى GitHub';
   $('cancelEditBtn').style.display = 'none';
+  if (clearDraftToo){
+    clearDraft();
+  }
+  $('draftBanner').style.display = 'none';
 }
 
 function startEdit(id){
@@ -1490,13 +1868,13 @@ function startEdit(id){
   $('saveBtnText').textContent = 'حفظ التعديلات ورفعها';
   $('cancelEditBtn').style.display = 'inline-flex';
 
-  // Close any modals
   closeDetail();
   closeDeleteConfirm();
+  saveDraftNow();
 
-  // Switch to add tab
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'add'));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-add'));
+  saveUIState();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1514,8 +1892,7 @@ async function saveGame(){
   const platforms = getSelectedPlatforms();
   const regions = collectRegions();
   if (!regions.length){ toast('أضف ريجين واحد على الأقل', 'error'); return; }
-  const hasUrl = regions.some(r => r.url);
-  if (!hasUrl){ toast('أضف رابط تحميل واحد على الأقل', 'error'); return; }
+  if (!regions.some(r => r.url)){ toast('أضف رابط تحميل واحد على الأقل', 'error'); return; }
 
   const saveBtn = $('saveGameBtn');
   saveBtn.disabled = true;
@@ -1524,9 +1901,7 @@ async function saveGame(){
 
   try {
     const isEdit = !!state.editingId;
-    const backup = isEdit
-      ? JSON.parse(JSON.stringify(state.games))
-      : null;
+    const backup = isEdit ? JSON.parse(JSON.stringify(state.games)) : null;
 
     if (isEdit){
       const idx = state.games.findIndex(g => g.id === state.editingId);
@@ -1547,16 +1922,13 @@ async function saveGame(){
 
     if (ok){
       toast((isEdit ? 'تم التعديل' : 'تمت الإضافة') + ' ✓', 'success');
-      resetForm();
+      resetForm(true);
       document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'games'));
       document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-games'));
+      saveUIState();
     } else {
-      // Rollback
-      if (isEdit){
-        state.games = backup;
-      } else {
-        state.games.shift();
-      }
+      if (isEdit) state.games = backup;
+      else state.games.shift();
       renderGames();
     }
   } finally {
@@ -1565,38 +1937,44 @@ async function saveGame(){
   }
 }
 
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 //  Tabs
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
+function switchTab(tabName){
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabName));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabName));
+  if (tabName === 'games' && settings.repo && settings.token && (state.loadError || !state.sha)){
+    loadGames(false);
+  }
+  saveUIState();
+}
+
 document.querySelectorAll('.tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    tab.classList.add('active');
-    $('panel-' + tab.dataset.tab).classList.add('active');
-    if (tab.dataset.tab === 'games' && settings.repo && settings.token){
-      // Only reload if not loaded yet or error
-      if (state.loadError || !state.sha){
-        loadGames(false);
-      }
-    }
-  });
+  tab.addEventListener('click', () => switchTab(tab.dataset.tab));
 });
 
-// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 //  Bindings
-// ═══════════════════════════════════════════════════════
-$('addRegionBtn').addEventListener('click', () => addRegionBlock());
+// ═══════════════════════════════════════════════════════════════
+$('addRegionBtn').addEventListener('click', () => { addRegionBlock(); scheduleSaveDraft(); });
 $('saveGameBtn').addEventListener('click', saveGame);
 $('cancelEditBtn').addEventListener('click', () => {
-  resetForm();
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'games'));
-  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-games'));
+  if (!confirm('هل تريد إلغاء التعديل؟ سيتم حذف المسودة الحالية.')) return;
+  resetForm(true);
+  switchTab('games');
 });
 $('refreshBtn').addEventListener('click', () => loadGames(true));
 $('syncBtn').addEventListener('click', () => loadGames(true));
-$('searchGames').addEventListener('input', () => renderGames());
-$('sortGames').addEventListener('change', () => renderGames());
+$('searchGames').addEventListener('input', () => { renderGames(); saveUIState(); });
+$('sortGames').addEventListener('change', () => { renderGames(); saveUIState(); });
+$('clearDraftBtn').addEventListener('click', () => {
+  if (!confirm('حذف المسودة الحالية؟')) return;
+  clearDraft();
+  resetForm(true);
+});
+
+// Auto-save draft on input
+$('gameName').addEventListener('input', scheduleSaveDraft);
 
 // Detail modal
 $('closeDetailBtn').addEventListener('click', closeDetail);
@@ -1622,21 +2000,22 @@ $('deleteModal').addEventListener('click', e => {
 });
 
 // Settings
+$('ghUser').addEventListener('input', updateRepoPreview);
+$('ghRepo').addEventListener('input', updateRepoPreview);
+
 $('saveSettingsBtn').addEventListener('click', async () => {
   const prevRepo = settings.repo;
-  settings.user = $('ghUser').value.trim();
-  settings.repo = $('ghRepo').value.trim();
-  settings.token = $('ghToken').value.trim();
-  settings.branch = $('ghBranch').value.trim() || 'main';
-  settings.path = $('ghPath').value.trim() || 'games.json';
-
-  if (!settings.user || !settings.repo || !settings.token){
-    toast('أكمل اسم المستخدم والمستودع والتوكن', 'error');
+  const resolved = applySettingsFromForm();
+  if (!resolved.valid){
+    toast('اسم المستودع غير صالح — أضف owner/repo أو املأ اسم المستخدم', 'error', 4000);
+    return;
+  }
+  if (!settings.user || !settings.token){
+    toast('أكمل اسم المستخدم والتوكن', 'error');
     return;
   }
   saveSettingsToStorage();
 
-  // If repo changed, clear old state
   if (prevRepo && prevRepo !== settings.repo){
     state.games = [];
     state.sha = null;
@@ -1646,19 +2025,16 @@ $('saveSettingsBtn').addEventListener('click', async () => {
   const ok = await testConnection(true);
   if (ok){
     await loadGames(false);
-    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'games'));
-    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-games'));
+    switchTab('games');
+  } else {
+    toast('فشل الاتصال — استخدم "تشخيص شامل" لمعرفة السبب', 'error', 5000);
+    await runDiagnostics();
   }
 });
 
 $('testConnectionBtn').addEventListener('click', async () => {
-  const prev = { ...settings };
-  settings.user = $('ghUser').value.trim() || prev.user;
-  settings.repo = $('ghRepo').value.trim() || prev.repo;
-  settings.token = $('ghToken').value.trim() || prev.token;
-  settings.branch = $('ghBranch').value.trim() || 'main';
-  settings.path = $('ghPath').value.trim() || 'games.json';
-  await testConnection();
+  applySettingsFromForm();
+  await runDiagnostics();
 });
 
 $('clearSettingsBtn').addEventListener('click', () => {
@@ -1673,14 +2049,14 @@ $('toggleToken').addEventListener('click', () => {
   $('toggleToken').textContent = inp.type === 'password' ? '👁' : '🙈';
 });
 
-// Keyboard shortcuts
+// Keyboard
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape'){
     closeDetail();
     closeDeleteConfirm();
   }
   if ((e.ctrlKey || e.metaKey) && e.key === 's'){
-    const activePanel = document.querySelector('.panel.active').id;
+    const activePanel = document.querySelector('.panel.active')?.id;
     if (activePanel === 'panel-add'){
       e.preventDefault();
       saveGame();
@@ -1688,18 +2064,63 @@ document.addEventListener('keydown', e => {
   }
 });
 
-// ═══════════════════════════════════════════════════════
-//  INIT — Auto-detect games on load
-// ═══════════════════════════════════════════════════════
+// Save draft on page unload
+window.addEventListener('beforeunload', () => {
+  saveDraftNow();
+  saveUIState();
+});
+
+// ═══════════════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════════════
 (async function init(){
   renderPlatformsGrid();
   loadSettings();
   clearRegions();
 
-  if (settings.repo && settings.token && settings.user){
+  // Restore UI state
+  const ui = loadUIState();
+  if (ui){
+    if (ui.search) $('searchGames').value = ui.search;
+    if (ui.sort) $('sortGames').value = ui.sort;
+  }
+
+  // Restore draft
+  const draft = loadDraftFromStorage();
+  if (draft && draft.editingId){
+    // Draft for editing existing game — but only if game is loaded
+    // We'll apply it after games load if the game still exists
+    window.__pendingDraft = draft;
+  } else if (draft){
+    // Draft for new game
+    applyDraft(draft);
+    $('draftBanner').style.display = 'flex';
+  }
+
+  // Restore tab
+  if (ui && ui.tab){
+    switchTab(ui.tab);
+  }
+
+  // Connect if settings ready
+  if (settings.user && settings.repo && settings.token){
     const ok = await testConnection(true);
     if (ok){
       await loadGames(false);
+
+      // Apply pending edit draft now that games are loaded
+      if (window.__pendingDraft){
+        const d = window.__pendingDraft;
+        if (state.games.find(g => g.id === d.editingId)){
+          applyDraft(d);
+          $('draftBanner').style.display = 'flex';
+          if (ui && ui.tab === 'add') switchTab('add');
+        } else {
+          // Game was deleted — discard draft
+          localStorage.removeItem(DRAFT_KEY);
+        }
+        window.__pendingDraft = null;
+      }
     } else {
       renderGames();
     }
