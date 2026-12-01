@@ -1,6 +1,25 @@
 {
   "games": [
     {
+      "id": "w9h3u2xs9c",
+      "name": "Grand Theft Auto V",
+      "cover": "https://img.pspkg.com/arabic-games/image/grand-theft-auto-v-arabic.webp",
+      "platforms": [
+        "ps4"
+      ],
+      "regions": [
+        {
+          "region": "امريكي",
+          "region_code": "CUSA00419 – USA (v1.56)",
+          "url": "https://akirabox.to/Pbe3Pd6JY3lX/file",
+          "update": "https://akirabox.to/EL73g69MEm9B/file",
+          "dlc": "https://www.mediafire.com/file/clcm32yn49c7dnx/vehicles.rpf/file?action=check",
+          "arabic": "https://vik1ngf1le.online/f/Q0p5mR6EEs"
+        }
+      ],
+      "added": "2026-12-01 19:25"
+    },
+    {
       "id": "4033eap2zvj",
       "name": "Grand Theft Auto VI",
       "cover": "https://img.pspkg.com/arabic-games/image/6b0ccdd375898.webp?v=14555",
