@@ -22,18 +22,18 @@
     {
       "id": "d7h7gfhwtx5",
       "name": "Grand Theft Auto V",
-      "cover": "https://i.ebayimg.com/images/g/2WcAAOSw05RhF1-P/s-l1200.jpg",
+      "cover": "https://img.pspkg.com/arabic-games/image/grand-theft-auto-v-arabic.webp",
       "platforms": [
         "ps3"
       ],
       "regions": [
         {
-          "region": "اوروبي : باسورد pspkg.com",
+          "region": "اروبي : باسورد PSPKG.com",
           "region_code": "BLES01807",
           "url": "https://www.mediafire.com/file/2ljl9dsk59zr9z6/Grand%20Theft%20Auto%20V%20(BLES01807%20-%20Dark%20Space).zip/file?action=check",
           "update": null,
           "dlc": null,
-          "arabic": "https://www.mediafire.com/file/b5bu7sk28akn7qt/Grand%20Theft%20Auto%20V%20Arabic.zip/file?action=check"
+          "arabic": "https://www.mediafire.com/file/bub87v7nu6cms09/Grand%20Theft%20Auto%20V%20Arabic.pkg/file?action=check"
         }
       ],
       "added": "2026-11-30 21:14"
