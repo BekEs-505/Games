@@ -1,23 +1,23 @@
 {
   "games": [
     {
-      "id": "b14d73dc-1e4c-42e3-b7cd-d4da235a295d",
-      "name": "Grand San Andreas the definition edition",
-      "cover": "https://img.pspkg.com/arabic-games/image/grand-theft-auto-san-andreas-the-definition-edition.webp?v=7540",
+      "id": "5858b420-07a1-4f08-8d6d-aa319ec3e3e3",
+      "name": "Grand Vice City Definition Edition",
+      "cover": "https://img.pspkg.com/arabic-games/image/grand-theft-auto-vice-city-definition-edition.webp?v=7539",
       "platforms": [
         "ps4"
       ],
       "regions": [
         {
-          "region": "امريكي : باسورد pspkg.com",
-          "region_code": "( 1.04v ) CUSA26619",
-          "url": "https://vik1ngf1le.online/f/NCUa4uaviq",
+          "region": "اوروبي : باسورد pspkg.com",
+          "region_code": "( 1.04 ) CUSA-26616",
+          "url": "https://vik1ngf1le.online/f/SVhc6OTAjV",
           "update": null,
           "dlc": null,
-          "arabic": "https://vik1ngf1le.online/f/iVWa35kzSC"
+          "arabic": "https://vik1ngf1le.online/f/ilk1VKW9zo"
         }
       ],
-      "added": "2026-12-02 19:50"
+      "added": "2026-12-02 19:56"
     },
     {
       "id": "w9h3u2xs9c",
