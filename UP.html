@@ -122,6 +122,8 @@ header::before{
 .btn-success:hover:not(:disabled){background:rgba(34,197,94,.18);box-shadow:6px 6px 0 #000, 0 0 24px rgba(34,197,94,.35)}
 .btn-danger{border-color:var(--red);color:var(--red);background:rgba(239,68,68,.08)}
 .btn-danger:hover:not(:disabled){background:rgba(239,68,68,.18);box-shadow:6px 6px 0 #000, 0 0 24px rgba(239,68,68,.35)}
+.btn-warn{border-color:var(--amber);color:var(--amber);background:rgba(245,158,11,.08)}
+.btn-warn:hover:not(:disabled){background:rgba(245,158,11,.2);box-shadow:6px 6px 0 #000, 0 0 24px rgba(245,158,11,.35)}
 .btn-ghost{border-color:var(--border-2);color:var(--text-2)}
 .btn-ghost:hover:not(:disabled){background:var(--surface-2);color:var(--text)}
 .btn-sm{padding:6px 12px;font-size:13px;border-width:2px;box-shadow:2px 2px 0 #000}
@@ -270,7 +272,7 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
 .game-item-id{
   font-family:'Handjet',monospace;font-size:10px;
   color:var(--text-3);opacity:.6;letter-spacing:1px;
-  margin-top:4px;
+  margin-top:4px;word-break:break-all;
 }
 .game-item-actions{
   display:flex;flex-direction:column;gap:6px;flex-shrink:0;
@@ -440,6 +442,21 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
   padding-top:16px;border-top:2px solid var(--border);
 }
 
+/* ══════════ EDIT MODE BANNER ══════════ */
+.edit-mode-banner{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px 14px;margin-bottom:16px;
+  background:rgba(245,158,11,.14);
+  border:3px solid var(--amber);
+  box-shadow:4px 4px 0 #000, 0 0 20px rgba(245,158,11,.25);
+  font-size:15px;color:var(--amber);font-weight:600;
+  letter-spacing:.5px;
+  animation:fadeUp .3s steps(3);
+}
+.edit-mode-banner svg{width:20px;height:20px;flex-shrink:0;fill:var(--amber);image-rendering:pixelated;filter:drop-shadow(0 0 4px var(--amber))}
+.edit-mode-banner .txt{flex:1;min-width:180px;line-height:1.4}
+.edit-mode-banner .txt b{color:var(--gold-2);font-weight:700}
+
 .draft-banner{
   padding:12px 14px;background:rgba(255,204,0,.08);
   border-left:4px solid var(--gold);border-right:4px solid var(--gold);
@@ -475,10 +492,6 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
 .diagnostic-icon.load{color:var(--cyan);animation:pulseDot .8s steps(2) infinite}
 .diagnostic-text{flex:1;color:var(--text-2);line-height:1.6}
 .diagnostic-text b{color:var(--text)}
-.diagnostic-text .code{
-  background:#000;padding:1px 6px;font-family:'Handjet',monospace;
-  color:var(--gold-2);font-size:13px;
-}
 
 .modal-overlay{
   position:fixed;inset:0;z-index:200;
@@ -495,7 +508,7 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
   box-shadow:10px 10px 0 #000, 0 0 0 3px var(--gold-3), 0 0 60px rgba(255,204,0,.25);
 }
 .modal-overlay.open .modal{transform:scale(1) translateY(0)}
-.modal-sm{max-width:420px}
+.modal-sm{max-width:460px}
 .modal-close{
   position:absolute;top:8px;left:8px;width:38px;height:38px;
   background:var(--surface-3);border:3px solid var(--gold-3);border-radius:0;
@@ -519,6 +532,30 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
   border-top:2px solid var(--border);flex-wrap:wrap;
 }
 .modal-actions .btn{flex:1;justify-content:center;min-width:120px}
+
+/* Save choice dialog */
+.choice-options{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.choice-btn{
+  display:flex;align-items:center;gap:14px;padding:14px 16px;
+  background:var(--surface-2);border:3px solid var(--border-2);
+  color:var(--text);cursor:pointer;text-align:right;
+  box-shadow:3px 3px 0 #000;transition:all .15s steps(2);
+  font-family:'Handjet',monospace;font-size:16px;font-weight:600;
+  letter-spacing:.5px;
+}
+.choice-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #000}
+.choice-btn.edit-choice{border-color:var(--amber);color:var(--amber)}
+.choice-btn.edit-choice:hover{background:rgba(245,158,11,.15);box-shadow:5px 5px 0 #000, 0 0 20px rgba(245,158,11,.3)}
+.choice-btn.add-choice{border-color:var(--green);color:var(--green)}
+.choice-btn.add-choice:hover{background:rgba(34,197,94,.15);box-shadow:5px 5px 0 #000, 0 0 20px rgba(34,197,94,.3)}
+.choice-btn .ico{
+  width:38px;height:38px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:currentColor;color:#000;
+  box-shadow:2px 2px 0 #000;font-size:16px;
+}
+.choice-btn .choice-txt{flex:1;line-height:1.4}
+.choice-btn .choice-txt small{display:block;font-size:12px;color:var(--text-3);margin-top:3px;font-weight:400}
 
 .detail-header{
   display:flex;gap:16px;margin-bottom:16px;padding-bottom:16px;
@@ -624,6 +661,7 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
 .toast.success{border-color:var(--green);color:var(--green);box-shadow:4px 4px 0 #000, 0 0 24px rgba(34,197,94,.3)}
 .toast.error{border-color:var(--red);color:var(--red);box-shadow:4px 4px 0 #000, 0 0 24px rgba(239,68,68,.3)}
 .toast.info{border-color:var(--gold);color:var(--gold-2);box-shadow:4px 4px 0 #000, 0 0 24px rgba(255,204,0,.3)}
+.toast.warn{border-color:var(--amber);color:var(--amber);box-shadow:4px 4px 0 #000, 0 0 24px rgba(245,158,11,.3)}
 @keyframes toastIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
 
 .loading-bar{
@@ -783,6 +821,27 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
       <span id="formTitleText">إضافة لعبة جديدة</span>
     </div>
 
+    <!-- ✅ بانر وضع التعديل — يظهر دائماً عند تعديل لعبة موجودة -->
+    <div id="editModeBanner" class="edit-mode-banner" style="display:none">
+      <svg viewBox="0 0 8 8" shape-rendering="crispEdges">
+        <rect x="5" y="0" width="2" height="1"/>
+        <rect x="4" y="1" width="2" height="1"/>
+        <rect x="3" y="2" width="2" height="1"/>
+        <rect x="2" y="3" width="2" height="1"/>
+        <rect x="1" y="4" width="2" height="1"/>
+        <rect x="0" y="5" width="2" height="1"/>
+        <rect x="1" y="6" width="2" height="1"/>
+      </svg>
+      <span class="txt">
+        <b>✎ أنت في وضع التعديل:</b> <b id="editModeGameName">—</b>
+        <br>
+        <span style="font-size:12px;font-weight:400;opacity:.85">أي حفظ الآن سيُعدّل هذه اللعبة ولن يُنشئ لعبة جديدة</span>
+      </span>
+      <button type="button" class="btn btn-sm btn-ghost" id="exitEditModeBtn" style="border-color:var(--amber);color:var(--amber)">
+        ➕ بدء لعبة جديدة بدلاً من التعديل
+      </button>
+    </div>
+
     <div id="draftBanner" class="draft-banner" style="display:none">
       <span class="txt">💾 <b>لديك مسودة غير محفوظة</b> — تم استعادتها تلقائياً</span>
       <button class="btn btn-sm btn-danger" id="clearDraftBtn">حذف المسودة</button>
@@ -895,6 +954,42 @@ main{padding:28px 24px 80px;max-width:1400px;margin:0 auto;position:relative;z-i
   </div>
 </main>
 
+<!-- ══════════ Save Choice Modal (اختيار: تعديل أم إضافة) ══════════ -->
+<div class="modal-overlay" id="saveChoiceModal">
+  <div class="modal modal-sm">
+    <div class="modal-body">
+      <h2 class="modal-title" style="color:var(--amber)">⚠ تنبيه مهم</h2>
+      <div class="alert warn" style="margin-bottom:16px">
+        <b>أنت في وضع التعديل</b> ولكنك غيّرت اسم اللعبة. ماذا تريد أن تفعل؟
+        <br><br>
+        <div style="font-size:13px;line-height:1.8;margin-top:10px">
+          <div>الاسم الأصلي: <b id="choiceOriginalName" style="color:var(--gold-2)">—</b></div>
+          <div>الاسم الجديد: <b id="choiceNewName" style="color:var(--cyan)">—</b></div>
+        </div>
+      </div>
+      <div class="choice-options">
+        <button class="choice-btn edit-choice" id="choiceEditBtn">
+          <div class="ico">✎</div>
+          <div class="choice-txt">
+            تعديل اللعبة الحالية
+            <small>سيتم تغيير اسم اللعبة الأصلية إلى الاسم الجديد</small>
+          </div>
+        </button>
+        <button class="choice-btn add-choice" id="choiceAddBtn">
+          <div class="ico">➕</div>
+          <div class="choice-txt">
+            إضافة كلعبة جديدة منفصلة
+            <small>ستبقى اللعبة الأصلية كما هي، وتُضاف لعبة جديدة</small>
+          </div>
+        </button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="choiceCancelBtn">إلغاء الحفظ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ══════════ Game Details Modal ══════════ -->
 <div class="modal-overlay" id="detailModal">
   <div class="modal">
@@ -979,14 +1074,12 @@ function setStatus(state, text){
 }
 
 // ═══════════════════════════════════════════════════════════════
-//  ✅ ID GENERATION — مضمون فريد 100%
+//  ID generation — guaranteed unique
 // ═══════════════════════════════════════════════════════════════
 function generateId(){
-  // أولوية: crypto.randomUUID (UUID v4 — مستحيل التكرار عملياً)
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'){
     try { return crypto.randomUUID(); } catch(e){}
   }
-  // Fallback مع دمج الطابع الزمني + 3 مكونات عشوائية
   return 'g_' +
     Date.now().toString(36) + '_' +
     Math.random().toString(36).slice(2, 10) + '_' +
@@ -994,11 +1087,11 @@ function generateId(){
     Math.random().toString(36).slice(2, 10);
 }
 
-// ✅ إصلاح المعرفات المكررة عند التحميل
 function fixDuplicateIds(games){
   const seen = new Set();
   let fixed = 0;
   games.forEach(g => {
+    if (!g || typeof g !== 'object') return;
     if (!g.id || typeof g.id !== 'string' || !g.id.trim() || seen.has(g.id)){
       g.id = generateId();
       fixed++;
@@ -1008,7 +1101,6 @@ function fixDuplicateIds(games){
   return fixed;
 }
 
-// ✅ التحقق من أن المعرف غير موجود مسبقاً
 function isIdUnique(id){
   return !state.games.some(g => g.id === id);
 }
@@ -1103,14 +1195,16 @@ function clearSettings(){
 }
 
 // ═══════════════════════════════════════════════════════════════
-//  GitHub API
+//  GitHub API — with cache: no-store
 // ═══════════════════════════════════════════════════════════════
 function ghHeaders(){
   return {
     'Authorization': 'Bearer ' + settings.token,
     'Accept': 'application/vnd.github+json',
     'Content-Type': 'application/json',
-    'X-GitHub-Api-Version': '2022-11-28'
+    'X-GitHub-Api-Version': '2022-11-28',
+    'Cache-Control': 'no-cache, no-store, must-revalidate',
+    'Pragma': 'no-cache'
   };
 }
 
@@ -1125,8 +1219,12 @@ function ghErrorMessage(status, body){
 }
 
 async function ghGetFile(){
-  const url = `https://api.github.com/repos/${settings.repo}/contents/${encodeURIComponent(settings.path)}?ref=${encodeURIComponent(settings.branch)}`;
-  const res = await fetch(url, { headers: ghHeaders() });
+  // ✅ cache: 'no-store' لضمان قراءة أحدث نسخة من GitHub وليس من كاش المتصفح
+  const url = `https://api.github.com/repos/${settings.repo}/contents/${encodeURIComponent(settings.path)}?ref=${encodeURIComponent(settings.branch)}&_t=${Date.now()}`;
+  const res = await fetch(url, {
+    headers: ghHeaders(),
+    cache: 'no-store'
+  });
   if (res.status === 404){
     return { sha:null, data:{ games:[] }, exists:false };
   }
@@ -1160,7 +1258,8 @@ async function ghPutFile(data, sha, commitMsg){
   const res = await fetch(url, {
     method: 'PUT',
     headers: ghHeaders(),
-    body: JSON.stringify(body)
+    body: JSON.stringify(body),
+    cache: 'no-store'
   });
   if (!res.ok){
     const err = await res.json().catch(()=>({message: res.statusText}));
@@ -1202,11 +1301,10 @@ async function runDiagnostics(){
   }
 
   const loading1 = add('load', 'جارٍ التحقق من صحة التوكن...');
-  let tokenUser = null;
   try {
-    const res = await fetch('https://api.github.com/user', { headers: ghHeaders() });
+    const res = await fetch('https://api.github.com/user', { headers: ghHeaders(), cache: 'no-store' });
     if (res.ok){
-      tokenUser = await res.json();
+      const tokenUser = await res.json();
       loading1.remove();
       add('ok', `التوكن صالح ✓ — مسجل باسم: <b>${esc(tokenUser.login)}</b>`);
     } else {
@@ -1225,7 +1323,7 @@ async function runDiagnostics(){
 
   const loading2 = add('load', 'جارٍ التحقق من المستودع <b>' + esc(settings.repo) + '</b>...');
   try {
-    const res = await fetch(`https://api.github.com/repos/${settings.repo}`, { headers: ghHeaders() });
+    const res = await fetch(`https://api.github.com/repos/${settings.repo}`, { headers: ghHeaders(), cache: 'no-store' });
     if (res.ok){
       const repoObj = await res.json();
       loading2.remove();
@@ -1255,8 +1353,8 @@ async function runDiagnostics(){
 
   const loading3 = add('load', 'جارٍ قراءة <b>' + esc(settings.path) + '</b>...');
   try {
-    const url = `https://api.github.com/repos/${settings.repo}/contents/${encodeURIComponent(settings.path)}?ref=${encodeURIComponent(settings.branch)}`;
-    const res = await fetch(url, { headers: ghHeaders() });
+    const url = `https://api.github.com/repos/${settings.repo}/contents/${encodeURIComponent(settings.path)}?ref=${encodeURIComponent(settings.branch)}&_t=${Date.now()}`;
+    const res = await fetch(url, { headers: ghHeaders(), cache: 'no-store' });
     if (res.ok){
       const file = await res.json();
       loading3.remove();
@@ -1295,7 +1393,7 @@ async function testConnection(silent = false){
       if (!silent) toast('اسم المستودع غير صالح', 'error');
       return false;
     }
-    const res = await fetch(`https://api.github.com/repos/${settings.repo}`, { headers: ghHeaders() });
+    const res = await fetch(`https://api.github.com/repos/${settings.repo}`, { headers: ghHeaders(), cache: 'no-store' });
     if (!res.ok){
       if (!silent) toast('فشل الاتصال — استخدم "تشخيص شامل"', 'error');
       setStatus('err', 'فشل الاتصال');
@@ -1323,11 +1421,12 @@ let state = {
   loadError: null,
   pendingDeleteId: null,
   detailGameId: null,
-  saving: false
+  saving: false,
+  pendingSave: null   // تُستخدم لحفظ قرار المستخدم في نافذة الاختيار
 };
 
 // ═══════════════════════════════════════════════════════════════
-//  Load games + auto-fix duplicate IDs
+//  Load games
 // ═══════════════════════════════════════════════════════════════
 async function loadGames(showToast = true){
   if (!settings.repo || !settings.token){
@@ -1342,13 +1441,10 @@ async function loadGames(showToast = true){
     const { sha, data, exists } = await ghGetFile();
     state.sha = sha;
     state.games = data.games || [];
-
-    // ✅ إصلاح المعرفات المكررة تلقائياً
     const fixedCount = fixDuplicateIds(state.games);
     if (fixedCount > 0 && showToast){
       toast('تم إصلاح ' + fixedCount + ' لعبة بمعرف مكرر — سيُرفع عند الحفظ التالي', 'info', 6000);
     }
-
     setStatus('ok', 'متصل');
     renderGames();
     if (showToast){
@@ -1407,7 +1503,7 @@ function getFilteredGames(){
 }
 
 // ═══════════════════════════════════════════════════════════════
-//  Render games — ✅ استخدام data-id + addEventListener لكل بطاقة
+//  Render games
 // ═══════════════════════════════════════════════════════════════
 function renderGames(){
   const totalRegions = state.games.reduce((s,g) => s + ((g.regions||[]).length), 0);
@@ -1480,7 +1576,6 @@ function renderGames(){
     </div>
   `).join('')}</div>`;
 
-  // ✅ استخدام addEventListener مباشر لكل بطاقة (وليس delegation)
   container.querySelectorAll('.game-item').forEach(item => {
     item.addEventListener('click', (e) => {
       if (e.target.closest('[data-action]')) return;
@@ -1724,17 +1819,45 @@ $('gameCover').addEventListener('input', e => {
 });
 
 // ═══════════════════════════════════════════════════════════════
-//  ✅ DRAFT SYSTEM — نسخة محصنة ومضمونة
+//  ✅ EDIT MODE BANNER — مؤشر بصري دائم
 // ═══════════════════════════════════════════════════════════════
-const DRAFT_KEY = 'bekes_draft_v3';
-const JUST_SAVED_KEY = 'bekes_just_saved_v3';
+function updateEditModeBanner(){
+  const banner = $('editModeBanner');
+  if (!banner) return;
+  if (state.editingId){
+    const game = state.games.find(g => g.id === state.editingId);
+    $('editModeGameName').textContent = game ? (game.name || '(بدون اسم)') : '(لعبة محذوفة)';
+    banner.style.display = 'flex';
+    // تغيير عنوان النموذج والزر ليُظهر أنه تعديل
+    $('formTitleText').textContent = 'تعديل: ' + (game ? (game.name || '') : '(لعبة)');
+    $('formTitleText').style.color = 'var(--amber)';
+    $('saveBtnText').textContent = 'حفظ التعديلات على «' + (game ? (game.name || '') : '') + '»';
+    $('saveGameBtn').style.borderColor = 'var(--amber)';
+    $('saveGameBtn').style.color = 'var(--amber)';
+    $('saveGameBtn').style.background = 'rgba(245,158,11,.08)';
+    $('cancelEditBtn').style.display = 'inline-flex';
+  } else {
+    banner.style.display = 'none';
+    $('formTitleText').textContent = 'إضافة لعبة جديدة';
+    $('formTitleText').style.color = 'var(--gold)';
+    $('saveBtnText').textContent = 'حفظ ورفع إلى GitHub';
+    $('saveGameBtn').style.borderColor = '';
+    $('saveGameBtn').style.color = '';
+    $('saveGameBtn').style.background = '';
+    $('cancelEditBtn').style.display = 'none';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  Draft system
+// ═══════════════════════════════════════════════════════════════
+const DRAFT_KEY = 'bekes_draft_v4';
+const JUST_SAVED_KEY = 'bekes_just_saved_v4';
 const DRAFT_SAVE_DELAY = 500;
 const JUST_SAVED_WINDOW_MS = 8000;
 
 let draftTimeout = null;
 
-// ✅ هل هناك محتوى حقيقي يستحق الحفظ؟
-// نشترط الاسم + (غلاف أو رابط ريجين) — وإلا فهذا مجرد نموذج فارغ
 function hasRealContent(d){
   if (!d) return false;
   const name = (d.name || '').trim();
@@ -1755,7 +1878,7 @@ function captureDraft(){
 }
 
 function saveDraftNow(){
-  if (state.saving) return;  // لا تحفظ مسودة أثناء الحفظ
+  if (state.saving) return;
   const draft = captureDraft();
   if (hasRealContent(draft)){
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch(e){}
@@ -1779,19 +1902,16 @@ function cancelPendingDraftSave(){
   }
 }
 
-// ✅ حذف المسودة نهائياً + منع استعادتها بعد الحفظ
 function clearDraftCompletely(){
   cancelPendingDraftSave();
   try { localStorage.removeItem(DRAFT_KEY); } catch(e){}
   $('draftBanner').style.display = 'none';
 }
 
-// ✅ تعليم "حفظنا للتو" — يمنع استعادة أي مسودة قديمة عند التحميل التالي
 function markJustSaved(){
   try { localStorage.setItem(JUST_SAVED_KEY, Date.now().toString()); } catch(e){}
 }
 
-// ✅ فحص إذا كان الحفظ حدث قبل قليل (يمنع استعادة المسودة)
 function isJustSaved(){
   try {
     const t = parseInt(localStorage.getItem(JUST_SAVED_KEY) || '0');
@@ -1805,9 +1925,7 @@ function isJustSaved(){
   } catch(e){ return false; }
 }
 
-// ✅ تحميل المسودة من التخزين — يحترم علامة "حفظنا للتو"
 function loadDraftFromStorage(){
-  // إذا حفظنا للتو، لا نستعيد أي مسودة — ونمسح العلامة (استخدام لمرة واحدة)
   if (isJustSaved()){
     try { localStorage.removeItem(DRAFT_KEY); } catch(e){}
     try { localStorage.removeItem(JUST_SAVED_KEY); } catch(e){}
@@ -1832,15 +1950,15 @@ function applyDraft(d){
   if (d.editingId){
     state.editingId = d.editingId;
     $('editingId').value = d.editingId;
-    const game = state.games.find(g => g.id === d.editingId);
-    $('formTitleText').textContent = 'تعديل: ' + (game ? game.name : '(لعبة)');
-    $('saveBtnText').textContent = 'حفظ التعديلات ورفعها';
-    $('cancelEditBtn').style.display = 'inline-flex';
+  } else {
+    state.editingId = null;
+    $('editingId').value = '';
   }
+  updateEditModeBanner();
 }
 
 // ═══════════════════════════════════════════════════════════════
-//  UI state persistence
+//  UI state
 // ═══════════════════════════════════════════════════════════════
 const UI_STATE_KEY = 'bekes_ui_state_v2';
 
@@ -1864,7 +1982,7 @@ function loadUIState(){
 }
 
 // ═══════════════════════════════════════════════════════════════
-//  ✅ Form reset — لا يلمس المسودة (منفصل عن clearDraftCompletely)
+//  Reset form
 // ═══════════════════════════════════════════════════════════════
 function resetForm(){
   state.editingId = null;
@@ -1874,10 +1992,8 @@ function resetForm(){
   $('coverPreview').innerHTML = '<div class="empty">لا يوجد غلاف</div>';
   setSelectedPlatforms([]);
   clearRegions();
-  $('formTitleText').textContent = 'إضافة لعبة جديدة';
-  $('saveBtnText').textContent = 'حفظ ورفع إلى GitHub';
-  $('cancelEditBtn').style.display = 'none';
   $('draftBanner').style.display = 'none';
+  updateEditModeBanner();
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -1900,12 +2016,10 @@ function startEdit(id){
   $('regionsContainer').innerHTML = '';
   (game.regions || []).forEach(r => addRegionBlock(r));
   if (!(game.regions || []).length) addRegionBlock();
-  $('formTitleText').textContent = 'تعديل: ' + (game.name || '');
-  $('saveBtnText').textContent = 'حفظ التعديلات ورفعها';
-  $('cancelEditBtn').style.display = 'inline-flex';
 
   closeDetail();
   closeDeleteConfirm();
+  updateEditModeBanner();
   scheduleSaveDraft();
 
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'add'));
@@ -1915,7 +2029,7 @@ function startEdit(id){
 }
 
 // ═══════════════════════════════════════════════════════════════
-//  ✅ SAVE GAME — مع تنظيف شامل بعد النجاح
+//  ✅ SAVE GAME — الإصلاح الجذري هنا
 // ═══════════════════════════════════════════════════════════════
 async function saveGame(){
   const name = $('gameName').value.trim();
@@ -1933,36 +2047,75 @@ async function saveGame(){
   if (!regions.length){ toast('أضف ريجين واحد على الأقل', 'error'); return; }
   if (!regions.some(r => r.url)){ toast('أضف رابط تحميل واحد على الأقل', 'error'); return; }
 
+  // ═══════════════════════════════════════════════════════════════
+  // ✅ الحماية الأساسية: كشف التعديل غير المقصود
+  // ═══════════════════════════════════════════════════════════════
+  if (state.editingId){
+    const original = state.games.find(g => g.id === state.editingId);
+    if (!original){
+      // اللعبة الأصلية اختفت — تحول لإضافة
+      state.editingId = null;
+      $('editingId').value = '';
+      updateEditModeBanner();
+    } else {
+      const originalName = (original.name || '').trim();
+      const newName = name;
+      // ✅ إذا تغيّر الاسم عن الاسم الأصلي → اسأل المستخدم
+      if (originalName !== newName && originalName.length > 0){
+        // نفتح مودال الاختيار ونوقف الحفظ مؤقتاً
+        state.pendingSave = {
+          name, cover, platforms, regions,
+          originalId: state.editingId,
+          originalName: originalName
+        };
+        $('choiceOriginalName').textContent = originalName;
+        $('choiceNewName').textContent = newName;
+        $('saveChoiceModal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+        return;  // توقف هنا — الحفظ سيستمر بعد قرار المستخدم
+      }
+    }
+  }
+
+  // استمرار الحفظ (بعد اجتياز الفحص)
+  await performSave(name, cover, platforms, regions, state.editingId);
+}
+
+// ✅ الحفظ الفعلي — منفصل عن الفحص
+async function performSave(name, cover, platforms, regions, editingId){
   const saveBtn = $('saveGameBtn');
   saveBtn.disabled = true;
   const originalHTML = saveBtn.innerHTML;
   saveBtn.innerHTML = '<span class="spinner"></span> جاري الحفظ...';
-
-  state.saving = true;  // ✅ يمنع حفظ المسودة أثناء العملية
+  state.saving = true;
 
   try {
-    const isEdit = !!state.editingId;
+    const isEdit = !!editingId;
     const backup = isEdit ? JSON.parse(JSON.stringify(state.games)) : null;
 
     if (isEdit){
-      const idx = state.games.findIndex(g => g.id === state.editingId);
-      if (idx < 0){ toast('لم يتم العثور على اللعبة', 'error'); return; }
-      // ✅ الحفاظ على نفس الـ id عند التعديل
+      const idx = state.games.findIndex(g => g.id === editingId);
+      if (idx < 0){
+        toast('لم يتم العثور على اللعبة', 'error');
+        return false;
+      }
+      // الحفاظ على نفس الـ id
       state.games[idx] = { ...state.games[idx], name, cover, platforms, regions };
     } else {
-      // ✅ توليد id فريد مضمون — لا يمكن التكرار
+      // ✅ توليد id فريد — تحقق متعدد
       let id;
       let attempts = 0;
       do {
         id = generateId();
         attempts++;
-      } while (!isIdUnique(id) && attempts < 20);
+      } while (!isIdUnique(id) && attempts < 30);
 
       const now = new Date();
       const added = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' +
                     String(now.getDate()).padStart(2,'0') + ' ' +
                     String(now.getHours()).padStart(2,'0') + ':' +
                     String(now.getMinutes()).padStart(2,'0');
+      // ✅ unshift — لا يمس أي لعبة أخرى
       state.games.unshift({ id, name, cover, platforms, regions, added });
     }
 
@@ -1970,22 +2123,17 @@ async function saveGame(){
     const ok = await saveToGithub((isEdit ? 'Edit game: ' : 'Add game: ') + name);
 
     if (ok){
-      toast((isEdit ? 'تم التعديل' : 'تمت الإضافة') + ' ✓', 'success');
-
-      // ✅ التنظيف الشامل — بهذا الترتيب بالضبط:
-      // 1) علّم "حفظنا للتو" — يمنع أي استعادة للمسودة
+      toast((isEdit ? 'تم التعديل ✓' : 'تمت الإضافة ✓'), 'success');
       markJustSaved();
-      // 2) امسح المسودة من التخزين وألغِ أي حفظ معلّق
       clearDraftCompletely();
-      // 3) صفّر حقول النموذج
       resetForm();
-      // 4) انتقل لتبويب الألعاب
       switchTab('games');
+      return true;
     } else {
-      // فشل الرفع → استرجع الحالة السابقة
       if (isEdit) state.games = backup;
       else state.games.shift();
       renderGames();
+      return false;
     }
   } finally {
     state.saving = false;
@@ -1994,24 +2142,55 @@ async function saveGame(){
   }
 }
 
+// ✅ نافذة الاختيار — تعديل أم إضافة
+function closeSaveChoice(){
+  $('saveChoiceModal').classList.remove('open');
+  document.body.style.overflow = '';
+  state.pendingSave = null;
+}
+
+$('choiceEditBtn').addEventListener('click', async () => {
+  const p = state.pendingSave;
+  if (!p) return;
+  closeSaveChoice();
+  // متابعة كتعديل
+  await performSave(p.name, p.cover, p.platforms, p.regions, p.originalId);
+});
+
+$('choiceAddBtn').addEventListener('click', async () => {
+  const p = state.pendingSave;
+  if (!p) return;
+  closeSaveChoice();
+  // تحويل لإضافة — تخلص من editingId
+  state.editingId = null;
+  $('editingId').value = '';
+  updateEditModeBanner();
+  // متابعة كإضافة
+  await performSave(p.name, p.cover, p.platforms, p.regions, null);
+});
+
+$('choiceCancelBtn').addEventListener('click', () => {
+  closeSaveChoice();
+  toast('تم إلغاء الحفظ', 'info');
+});
+
+// زر "بدء لعبة جديدة" في بانر التعديل
+$('exitEditModeBtn').addEventListener('click', () => {
+  if (!confirm('هل تريد إلغاء التعديل الحالي والبدء بلعبة جديدة؟')) return;
+  clearDraftCompletely();
+  resetForm();
+  toast('جاهز لإضافة لعبة جديدة ✓', 'info');
+});
+
 // ═══════════════════════════════════════════════════════════════
 //  Tabs
 // ═══════════════════════════════════════════════════════════════
 function switchTab(tabName){
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabName));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabName));
-
   if (tabName === 'games' && settings.repo && settings.token && (state.loadError || !state.sha)){
     loadGames(false);
   }
-
-  // ✅ عند الدخول لتبويب "إضافة" — إذا حفظنا للتو، تأكد من أن النموذج فارغ
-  if (tabName === 'add' && isJustSaved()){
-    if (!state.editingId && !hasRealContent(captureDraft())){
-      // النموذج فارغ بالفعل — لا شيء لفِعله
-    }
-  }
-
   saveUIState();
 }
 
@@ -2027,8 +2206,8 @@ $('saveGameBtn').addEventListener('click', saveGame);
 
 $('cancelEditBtn').addEventListener('click', () => {
   if (!confirm('هل تريد إلغاء التعديل؟ سيتم حذف المسودة الحالية.')) return;
-  clearDraftCompletely();  // امسح المسودة
-  resetForm();             // صفّر الحقول
+  clearDraftCompletely();
+  resetForm();
   switchTab('games');
 });
 
@@ -2066,6 +2245,11 @@ $('cancelDeleteBtn').addEventListener('click', closeDeleteConfirm);
 $('confirmDeleteBtn').addEventListener('click', confirmDelete);
 $('deleteModal').addEventListener('click', e => {
   if (e.target === e.currentTarget) closeDeleteConfirm();
+});
+
+// Save choice modal
+$('saveChoiceModal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeSaveChoice();
 });
 
 // Settings
@@ -2123,6 +2307,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape'){
     closeDetail();
     closeDeleteConfirm();
+    if ($('saveChoiceModal').classList.contains('open')) closeSaveChoice();
   }
   if ((e.ctrlKey || e.metaKey) && e.key === 's'){
     const activePanel = document.querySelector('.panel.active')?.id;
@@ -2133,30 +2318,27 @@ document.addEventListener('keydown', e => {
   }
 });
 
-// ✅ حفظ المسودة عند إغلاق التبويب — لكن لا نحفظ أثناء الحفظ
+// Save draft on unload
 window.addEventListener('beforeunload', () => {
   if (!state.saving) saveDraftNow();
   saveUIState();
 });
 
 // ═══════════════════════════════════════════════════════════════
-//  ✅ INIT — مع نظام استعادة ذكي
+//  INIT
 // ═══════════════════════════════════════════════════════════════
 (async function init(){
   renderPlatformsGrid();
   loadSettings();
   clearRegions();
+  updateEditModeBanner();
 
-  // 1) استعادة حالة واجهة المستخدم (التبويب، البحث، الفرز)
   const ui = loadUIState();
   if (ui){
     if (ui.search) $('searchGames').value = ui.search;
     if (ui.sort) $('sortGames').value = ui.sort;
   }
 
-  // 2) محاولة استعادة المسودة
-  //    - إذا حفظنا للتوّ (خلال 8 ثوانٍ)، loadDraftFromStorage ترجع null
-  //    - المسودة المعدّلة (editingId) تُؤجَّل حتى تُحمَّل الألعاب
   const draft = loadDraftFromStorage();
   if (draft && draft.editingId){
     window.__pendingDraft = draft;
@@ -2165,16 +2347,13 @@ window.addEventListener('beforeunload', () => {
     $('draftBanner').style.display = 'flex';
   }
 
-  // 3) استعادة التبويب النشط
   if (ui && ui.tab) switchTab(ui.tab);
 
-  // 4) الاتصال بـ GitHub وتحميل الألعاب
   if (settings.user && settings.repo && settings.token){
     const ok = await testConnection(true);
     if (ok){
       await loadGames(false);
 
-      // 5) تطبيق مسودة التعديل المعلّقة (بعد تحميل الألعاب)
       if (window.__pendingDraft){
         const d = window.__pendingDraft;
         if (state.games.find(g => g.id === d.editingId)){
@@ -2182,7 +2361,6 @@ window.addEventListener('beforeunload', () => {
           $('draftBanner').style.display = 'flex';
           if (ui && ui.tab === 'add') switchTab('add');
         } else {
-          // اللعبة المعدَّلة لم تعد موجودة — تجاهل المسودة
           clearDraftCompletely();
         }
         window.__pendingDraft = null;
