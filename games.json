@@ -1,6 +1,25 @@
 {
   "games": [
     {
+      "id": "13c4a01c-bd0c-4912-9eaa-bef0e138357b",
+      "name": "Mafia 2 Definitive Edition",
+      "cover": "https://img.pspkg.com/arabic-games/image/694eccf288d89.webp?v=174",
+      "platforms": [
+        "ps4"
+      ],
+      "regions": [
+        {
+          "region": "اوروبي : باسورد 4GAMER",
+          "region_code": "CUSA-17761 1.02",
+          "url": "https://vik1ngf1le.online/f/XRjW6O3PUw",
+          "update": null,
+          "dlc": null,
+          "arabic": "https://vik1ngf1le.online/f/5fIxt6Rp4L"
+        }
+      ],
+      "added": "2026-12-03 04:28"
+    },
+    {
       "id": "0db2b6b2-9c67-4409-9cc7-5271fa4ac12e",
       "name": "Mafia Definitive Edition",
       "cover": "https://img.pspkg.com/arabic-games/image/6946898b43244.webp?v=175",
