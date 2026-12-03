@@ -1,6 +1,25 @@
 {
   "games": [
     {
+      "id": "af3d9edb-e789-42dd-b6a2-e25da949fa36",
+      "name": "Red Dead Redemption 2",
+      "cover": "https://img.pspkg.com/arabic-games/image/6a0c1e6846527.webp?v=251",
+      "platforms": [
+        "ps4"
+      ],
+      "regions": [
+        {
+          "region": "امريكي : باسورد pspkg.com",
+          "region_code": "CUSA-08519 v1.32",
+          "url": "https://vik1ngf1le.online/f/SHlJ7pQWie",
+          "update": null,
+          "dlc": null,
+          "arabic": "https://vik1ngf1le.online/f/ebMb8MHDi4"
+        }
+      ],
+      "added": "2026-12-03 04:08"
+    },
+    {
       "id": "28496038-84d8-4466-8a41-e5f44f994c96",
       "name": "Grand lll : The Definitive Edition",
       "cover": "https://img.pspkg.com/arabic-games/image/grand-theft-auto-3-the-definitive-edition.webp",
