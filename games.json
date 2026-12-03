@@ -1,6 +1,25 @@
 {
   "games": [
     {
+      "id": "dded1237-0442-47d5-95e2-692900d519c2",
+      "name": "The Last of Us Part II",
+      "cover": "https://img.pspkg.com/arabic-games/image/694ef22d1a3fc.webp?v=259",
+      "platforms": [
+        "ps4"
+      ],
+      "regions": [
+        {
+          "region": "اوروبي : باسورد 4GAMER",
+          "region_code": "1.09 CUSA-10249",
+          "url": "https://vik1ngf1le.online/f/Zc6JijHigh",
+          "update": null,
+          "dlc": "https://vik1ngf1le.online/f/D6jJIoDhtc",
+          "arabic": "https://vik1ngf1le.online/f/z4dSa8Y2yt"
+        }
+      ],
+      "added": "2026-12-03 04:19"
+    },
+    {
       "id": "3c3a7c1a-aa2c-4022-8b66-b34d3e3ca987",
       "name": "The last of us Remastered",
       "cover": "https://img.pspkg.com/arabic-games/image/694ef2bcd0fbb.webp?v=252",
