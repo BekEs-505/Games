@@ -982,11 +982,9 @@ function setStatus(state, text){
 //  ✅ ID GENERATION — مضمون فريد 100%
 // ═══════════════════════════════════════════════════════════════
 function generateId(){
-  // أولوية: crypto.randomUUID (UUID v4 — مستحيل التكرار عملياً)
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'){
     try { return crypto.randomUUID(); } catch(e){}
   }
-  // Fallback مع دمج الطابع الزمني + 3 مكونات عشوائية
   return 'g_' +
     Date.now().toString(36) + '_' +
     Math.random().toString(36).slice(2, 10) + '_' +
@@ -994,7 +992,6 @@ function generateId(){
     Math.random().toString(36).slice(2, 10);
 }
 
-// ✅ إصلاح المعرفات المكررة عند التحميل
 function fixDuplicateIds(games){
   const seen = new Set();
   let fixed = 0;
@@ -1008,7 +1005,6 @@ function fixDuplicateIds(games){
   return fixed;
 }
 
-// ✅ التحقق من أن المعرف غير موجود مسبقاً
 function isIdUnique(id){
   return !state.games.some(g => g.id === id);
 }
@@ -1327,7 +1323,7 @@ let state = {
 };
 
 // ═══════════════════════════════════════════════════════════════
-//  Load games + auto-fix duplicate IDs
+//  Load games
 // ═══════════════════════════════════════════════════════════════
 async function loadGames(showToast = true){
   if (!settings.repo || !settings.token){
@@ -1343,7 +1339,6 @@ async function loadGames(showToast = true){
     state.sha = sha;
     state.games = data.games || [];
 
-    // ✅ إصلاح المعرفات المكررة تلقائياً
     const fixedCount = fixDuplicateIds(state.games);
     if (fixedCount > 0 && showToast){
       toast('تم إصلاح ' + fixedCount + ' لعبة بمعرف مكرر — سيُرفع عند الحفظ التالي', 'info', 6000);
@@ -1407,7 +1402,7 @@ function getFilteredGames(){
 }
 
 // ═══════════════════════════════════════════════════════════════
-//  Render games — ✅ استخدام data-id + addEventListener لكل بطاقة
+//  Render games
 // ═══════════════════════════════════════════════════════════════
 function renderGames(){
   const totalRegions = state.games.reduce((s,g) => s + ((g.regions||[]).length), 0);
@@ -1480,7 +1475,6 @@ function renderGames(){
     </div>
   `).join('')}</div>`;
 
-  // ✅ استخدام addEventListener مباشر لكل بطاقة (وليس delegation)
   container.querySelectorAll('.game-item').forEach(item => {
     item.addEventListener('click', (e) => {
       if (e.target.closest('[data-action]')) return;
@@ -1724,7 +1718,7 @@ $('gameCover').addEventListener('input', e => {
 });
 
 // ═══════════════════════════════════════════════════════════════
-//  ✅ DRAFT SYSTEM — نسخة محصنة ومضمونة
+//  DRAFT SYSTEM
 // ═══════════════════════════════════════════════════════════════
 const DRAFT_KEY = 'bekes_draft_v3';
 const JUST_SAVED_KEY = 'bekes_just_saved_v3';
@@ -1733,8 +1727,6 @@ const JUST_SAVED_WINDOW_MS = 8000;
 
 let draftTimeout = null;
 
-// ✅ هل هناك محتوى حقيقي يستحق الحفظ؟
-// نشترط الاسم + (غلاف أو رابط ريجين) — وإلا فهذا مجرد نموذج فارغ
 function hasRealContent(d){
   if (!d) return false;
   const name = (d.name || '').trim();
@@ -1755,7 +1747,7 @@ function captureDraft(){
 }
 
 function saveDraftNow(){
-  if (state.saving) return;  // لا تحفظ مسودة أثناء الحفظ
+  if (state.saving) return;
   const draft = captureDraft();
   if (hasRealContent(draft)){
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch(e){}
@@ -1779,19 +1771,16 @@ function cancelPendingDraftSave(){
   }
 }
 
-// ✅ حذف المسودة نهائياً + منع استعادتها بعد الحفظ
 function clearDraftCompletely(){
   cancelPendingDraftSave();
   try { localStorage.removeItem(DRAFT_KEY); } catch(e){}
   $('draftBanner').style.display = 'none';
 }
 
-// ✅ تعليم "حفظنا للتو" — يمنع استعادة أي مسودة قديمة عند التحميل التالي
 function markJustSaved(){
   try { localStorage.setItem(JUST_SAVED_KEY, Date.now().toString()); } catch(e){}
 }
 
-// ✅ فحص إذا كان الحفظ حدث قبل قليل (يمنع استعادة المسودة)
 function isJustSaved(){
   try {
     const t = parseInt(localStorage.getItem(JUST_SAVED_KEY) || '0');
@@ -1805,9 +1794,7 @@ function isJustSaved(){
   } catch(e){ return false; }
 }
 
-// ✅ تحميل المسودة من التخزين — يحترم علامة "حفظنا للتو"
 function loadDraftFromStorage(){
-  // إذا حفظنا للتو، لا نستعيد أي مسودة — ونمسح العلامة (استخدام لمرة واحدة)
   if (isJustSaved()){
     try { localStorage.removeItem(DRAFT_KEY); } catch(e){}
     try { localStorage.removeItem(JUST_SAVED_KEY); } catch(e){}
@@ -1864,7 +1851,7 @@ function loadUIState(){
 }
 
 // ═══════════════════════════════════════════════════════════════
-//  ✅ Form reset — لا يلمس المسودة (منفصل عن clearDraftCompletely)
+//  Form reset
 // ═══════════════════════════════════════════════════════════════
 function resetForm(){
   state.editingId = null;
@@ -1915,7 +1902,7 @@ function startEdit(id){
 }
 
 // ═══════════════════════════════════════════════════════════════
-//  ✅ SAVE GAME — مع تنظيف شامل بعد النجاح
+//  ✅ SAVE GAME — ضمان أن الإضافة دائماً لعبة جديدة
 // ═══════════════════════════════════════════════════════════════
 async function saveGame(){
   const name = $('gameName').value.trim();
@@ -1938,19 +1925,19 @@ async function saveGame(){
   const originalHTML = saveBtn.innerHTML;
   saveBtn.innerHTML = '<span class="spinner"></span> جاري الحفظ...';
 
-  state.saving = true;  // ✅ يمنع حفظ المسودة أثناء العملية
+  state.saving = true;
 
   try {
     const isEdit = !!state.editingId;
     const backup = isEdit ? JSON.parse(JSON.stringify(state.games)) : null;
 
     if (isEdit){
+      // ✅ تعديل لعبة موجودة بالـ ID — لا يمكن أن يصيب لعبة أخرى
       const idx = state.games.findIndex(g => g.id === state.editingId);
       if (idx < 0){ toast('لم يتم العثور على اللعبة', 'error'); return; }
-      // ✅ الحفاظ على نفس الـ id عند التعديل
       state.games[idx] = { ...state.games[idx], name, cover, platforms, regions };
     } else {
-      // ✅ توليد id فريد مضمون — لا يمكن التكرار
+      // ✅ إضافة لعبة جديدة دائماً — UUID فريد → لا استبدال مهما كان الاسم متطابقاً
       let id;
       let attempts = 0;
       do {
@@ -1970,19 +1957,23 @@ async function saveGame(){
     const ok = await saveToGithub((isEdit ? 'Edit game: ' : 'Add game: ') + name);
 
     if (ok){
-      toast((isEdit ? 'تم التعديل' : 'تمت الإضافة') + ' ✓', 'success');
+      if (isEdit){
+        toast('تم تعديل «' + name + '» ✓', 'success');
+      } else {
+        // إعلام المستخدم صراحةً إذا كانت هناك ألعاب بنفس الاسم — أنها نسخة منفصلة
+        const sameNameCount = state.games.filter(g => (g.name||'').toLowerCase() === name.toLowerCase()).length;
+        if (sameNameCount > 1){
+          toast('تمت إضافة «' + name + '» كنسخة منفصلة ✓ (المجموع: ' + sameNameCount + ')', 'success', 5000);
+        } else {
+          toast('تمت إضافة «' + name + '» ✓', 'success');
+        }
+      }
 
-      // ✅ التنظيف الشامل — بهذا الترتيب بالضبط:
-      // 1) علّم "حفظنا للتو" — يمنع أي استعادة للمسودة
       markJustSaved();
-      // 2) امسح المسودة من التخزين وألغِ أي حفظ معلّق
       clearDraftCompletely();
-      // 3) صفّر حقول النموذج
       resetForm();
-      // 4) انتقل لتبويب الألعاب
       switchTab('games');
     } else {
-      // فشل الرفع → استرجع الحالة السابقة
       if (isEdit) state.games = backup;
       else state.games.shift();
       renderGames();
@@ -1995,9 +1986,23 @@ async function saveGame(){
 }
 
 // ═══════════════════════════════════════════════════════════════
-//  Tabs
+//  ✅ Tabs — مع فصل التعديل عن الإضافة
 // ═══════════════════════════════════════════════════════════════
-function switchTab(tabName){
+function switchTab(tabName, options = {}){
+  // ✅ [إصلاح] فصل التعديل عن الإضافة:
+  // إذا ضغط المستخدم على تبويب "إضافة لعبة" وهو في وضع تعديل لعبة موجودة
+  // → يسأله إن أراد إلغاء التعديل والبدء بنموذج جديد
+  if (tabName === 'add' && state.editingId && !options.skipEditReset){
+    const confirmMsg = 'أنت الآن في وضع تعديل لعبة موجودة.\n\n' +
+      'هل تريد إلغاء التعديل والبدء بإضافة لعبة جديدة؟\n\n' +
+      '(اضغط "إلغاء" للبقاء في وضع التعديل)';
+    if (!confirm(confirmMsg)){
+      return; // ابقَ في وضع التعديل الحالي — لا تغيير
+    }
+    resetForm();
+    clearDraftCompletely();
+  }
+
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabName));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabName));
 
@@ -2005,7 +2010,6 @@ function switchTab(tabName){
     loadGames(false);
   }
 
-  // ✅ عند الدخول لتبويب "إضافة" — إذا حفظنا للتو، تأكد من أن النموذج فارغ
   if (tabName === 'add' && isJustSaved()){
     if (!state.editingId && !hasRealContent(captureDraft())){
       // النموذج فارغ بالفعل — لا شيء لفِعله
@@ -2027,8 +2031,8 @@ $('saveGameBtn').addEventListener('click', saveGame);
 
 $('cancelEditBtn').addEventListener('click', () => {
   if (!confirm('هل تريد إلغاء التعديل؟ سيتم حذف المسودة الحالية.')) return;
-  clearDraftCompletely();  // امسح المسودة
-  resetForm();             // صفّر الحقول
+  clearDraftCompletely();
+  resetForm();
   switchTab('games');
 });
 
@@ -2133,30 +2137,27 @@ document.addEventListener('keydown', e => {
   }
 });
 
-// ✅ حفظ المسودة عند إغلاق التبويب — لكن لا نحفظ أثناء الحفظ
+// ✅ حفظ المسودة عند إغلاق التبويب
 window.addEventListener('beforeunload', () => {
   if (!state.saving) saveDraftNow();
   saveUIState();
 });
 
 // ═══════════════════════════════════════════════════════════════
-//  ✅ INIT — مع نظام استعادة ذكي
+//  ✅ INIT
 // ═══════════════════════════════════════════════════════════════
 (async function init(){
   renderPlatformsGrid();
   loadSettings();
   clearRegions();
 
-  // 1) استعادة حالة واجهة المستخدم (التبويب، البحث، الفرز)
   const ui = loadUIState();
   if (ui){
     if (ui.search) $('searchGames').value = ui.search;
     if (ui.sort) $('sortGames').value = ui.sort;
   }
 
-  // 2) محاولة استعادة المسودة
-  //    - إذا حفظنا للتوّ (خلال 8 ثوانٍ)، loadDraftFromStorage ترجع null
-  //    - المسودة المعدّلة (editingId) تُؤجَّل حتى تُحمَّل الألعاب
+  // استعادة المسودة — مسودة التعديل تُؤجَّل حتى تُحمَّل الألعاب
   const draft = loadDraftFromStorage();
   if (draft && draft.editingId){
     window.__pendingDraft = draft;
@@ -2165,24 +2166,21 @@ window.addEventListener('beforeunload', () => {
     $('draftBanner').style.display = 'flex';
   }
 
-  // 3) استعادة التبويب النشط
-  if (ui && ui.tab) switchTab(ui.tab);
+  if (ui && ui.tab) switchTab(ui.tab, { skipEditReset: true });
 
-  // 4) الاتصال بـ GitHub وتحميل الألعاب
   if (settings.user && settings.repo && settings.token){
     const ok = await testConnection(true);
     if (ok){
       await loadGames(false);
 
-      // 5) تطبيق مسودة التعديل المعلّقة (بعد تحميل الألعاب)
+      // ✅ تطبيق مسودة التعديل المعلّقة — مع منع إعادة الضبط
       if (window.__pendingDraft){
         const d = window.__pendingDraft;
         if (state.games.find(g => g.id === d.editingId)){
           applyDraft(d);
           $('draftBanner').style.display = 'flex';
-          if (ui && ui.tab === 'add') switchTab('add');
+          if (ui && ui.tab === 'add') switchTab('add', { skipEditReset: true });
         } else {
-          // اللعبة المعدَّلة لم تعد موجودة — تجاهل المسودة
           clearDraftCompletely();
         }
         window.__pendingDraft = null;
