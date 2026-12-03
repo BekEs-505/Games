@@ -1,6 +1,25 @@
 {
   "games": [
     {
+      "id": "fc9213b1-f2b7-41c8-820c-a9b5d1e46236",
+      "name": "Mafia: The Old Country",
+      "cover": "https://img.pspkg.com/arabic-games/image/mafia-the-old-country.webp?v=13745",
+      "platforms": [
+        "ps5"
+      ],
+      "regions": [
+        {
+          "region": "امريكي : باسورد PSPKG.COM",
+          "region_code": "PPSA14251 (v01.008)",
+          "url": "https://vik1ngf1le.online/f/txjWAYlGsS",
+          "update": "https://vik1ngf1le.online/f/4J08lSaEZG",
+          "dlc": "https://vik1ngf1le.online/f/6iBvtS8I3A",
+          "arabic": "https://vik1ngf1le.online/f/xHHdsOJWmh"
+        }
+      ],
+      "added": "2026-12-03 04:41"
+    },
+    {
       "id": "9ee118e6-7cb2-4da1-ae64-6e7648281af2",
       "name": "Mafia 3 The Definitive Edition",
       "cover": "https://img.pspkg.com/arabic-games/image/694eedf165cd3.webp?v=173",
