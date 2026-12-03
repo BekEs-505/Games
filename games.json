@@ -1,6 +1,25 @@
 {
   "games": [
     {
+      "id": "0db2b6b2-9c67-4409-9cc7-5271fa4ac12e",
+      "name": "Mafia Definitive Edition",
+      "cover": "https://img.pspkg.com/arabic-games/image/6946898b43244.webp?v=175",
+      "platforms": [
+        "ps4"
+      ],
+      "regions": [
+        {
+          "region": "امريكي : باسورد 4GAMER",
+          "region_code": "1.04 CUSA-18097",
+          "url": "https://vik1ngf1le.online/f/f0Zodi1BPP",
+          "update": null,
+          "dlc": "https://vik1ngf1le.online/f/5SZaanLfUh",
+          "arabic": "https://vik1ngf1le.online/f/ozhCDVAhdo"
+        }
+      ],
+      "added": "2026-12-03 04:23"
+    },
+    {
       "id": "dded1237-0442-47d5-95e2-692900d519c2",
       "name": "The Last of Us Part II",
       "cover": "https://img.pspkg.com/arabic-games/image/694ef22d1a3fc.webp?v=259",
