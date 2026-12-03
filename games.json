@@ -1,6 +1,25 @@
 {
   "games": [
     {
+      "id": "3c3a7c1a-aa2c-4022-8b66-b34d3e3ca987",
+      "name": "The last of us Remastered",
+      "cover": "https://img.pspkg.com/arabic-games/image/694ef2bcd0fbb.webp?v=252",
+      "platforms": [
+        "ps4"
+      ],
+      "regions": [
+        {
+          "region": "اروبي : باسورد 4GAMER",
+          "region_code": "1.11 CUSA-00556",
+          "url": "https://vik1ngf1le.online/f/cmR0yM9no1",
+          "update": null,
+          "dlc": null,
+          "arabic": "https://vik1ngf1le.online/f/kvvypZgzh6"
+        }
+      ],
+      "added": "2026-12-03 04:14"
+    },
+    {
       "id": "af3d9edb-e789-42dd-b6a2-e25da949fa36",
       "name": "Red Dead Redemption 2",
       "cover": "https://img.pspkg.com/arabic-games/image/6a0c1e6846527.webp?v=251",
