@@ -1,6 +1,25 @@
 {
   "games": [
     {
+      "id": "9ee118e6-7cb2-4da1-ae64-6e7648281af2",
+      "name": "Mafia 3 The Definitive Edition",
+      "cover": "https://img.pspkg.com/arabic-games/image/694eedf165cd3.webp?v=173",
+      "platforms": [
+        "ps4"
+      ],
+      "regions": [
+        {
+          "region": "اوروبي : باسورد 4GAMER",
+          "region_code": "CUSA-03617 1.12",
+          "url": "https://vik1ngf1le.online/f/igFnXJYVgb",
+          "update": null,
+          "dlc": "https://vik1ngf1le.online/f/9G3JNoG3lY",
+          "arabic": "https://vik1ngf1le.online/f/oHkdqRTxd7"
+        }
+      ],
+      "added": "2026-12-03 04:32"
+    },
+    {
       "id": "13c4a01c-bd0c-4912-9eaa-bef0e138357b",
       "name": "Mafia 2 Definitive Edition",
       "cover": "https://img.pspkg.com/arabic-games/image/694eccf288d89.webp?v=174",
